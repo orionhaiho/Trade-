@@ -4,11 +4,11 @@
 
 | Hạng mục | Trạng thái | Nguồn đầu vào | Kiểm tra còn thiếu | Ghi chú |
 |---|---|---|---|---|
-| 00 Source Inventory, Gap & Conflict | COMPLETE | S0–S5 | — | 13 lỗi nguồn (ERR), 6 mâu thuẫn quy ước (CON), 10 khoảng trống (GAP) |
+| 00 Source Inventory, Gap & Conflict | COMPLETE | S0–S7 | — | 13 lỗi nguồn (ERR), 8 mâu thuẫn (CON, gồm CON-07 thi không dùng tài liệu), 10 khoảng trống (GAP) |
 | 01 Curriculum Scope, Knowledge Map | READY FOR REVIEW | S1–S5 | Xác nhận phạm vi thi (GAP-01) | Phạm vi thi đang là **giả định** |
 | Phân tích đề thi cũ (S6, S7) | READY FOR REVIEW | S6, S7 | Thêm đề để thống kê tin cậy | Khung 5 câu; không có đồ thị |
 | 02 Taxonomy (43 dạng) + Identifier Registry | COMPLETE | S1–S5 | — | Registry sinh tự động từ heading |
-| 03 Keyword / Chapter / Method Index | COMPLETE | 02, 04, 05 | Thử nghiệm tra cứu thực tế 15–30 s | 64 từ khóa, có cột "Phân biệt" |
+| 03 Keyword / Chapter / Method Index | COMPLETE | 02, 04, 05 | Thử nghiệm tra cứu thực tế 15–30 s | 69 từ khóa (5 dạng gắn nhãn [ĐỀ THI]), có cột "Phân biệt" |
 | 04 Formula Handbook (41 mục) + Registry | COMPLETE | S1–S5 | — | Mỗi mục có điều kiện, nguồn, trạng thái |
 | 05 Method Library (28 phương pháp) | COMPLETE | S1–S5 | — | Chỉ phương pháp có trong slide |
 | 06 Example Bank (98 ví dụ) + Catalog | COMPLETE | S1–S7 | — | 66 đề từ slide, 15 từ đề thi, 17 [AI-GENERATED PRACTICE]; đủ mục A–L |
