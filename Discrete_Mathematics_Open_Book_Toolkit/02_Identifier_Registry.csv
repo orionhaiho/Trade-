@@ -33,6 +33,7 @@ POS-05,Dạng bài,Sắp xếp topo,02_Problem_Taxonomy.md,
 BOO-01,Dạng bài,Hàm Bool từ mô tả; bảng chân trị; dạng nối rời chính tắc,02_Problem_Taxonomy.md,
 BOO-02,Dạng bài,"Biểu đồ Karnaugh: vẽ kar(f), đọc tế bào ↔ đơn thức",02_Problem_Taxonomy.md,
 BOO-03,Dạng bài,Tìm công thức đa thức tối tiểu bằng Karnaugh,02_Problem_Taxonomy.md,
+BOO-05,Dạng bài,Chứng minh tính chất trong đại số Bool từ tiên đề,02_Problem_Taxonomy.md,
 BOO-04,Dạng bài,"Mạng logic: vẽ mạch, đọc mạch, thiết kế mạch công tắc",02_Problem_Taxonomy.md,
 GRA-01,Dạng bài,Phân loại đồ thị; bậc; định lý bắt tay,02_Problem_Taxonomy.md,
 GRA-02,Dạng bài,Ma trận kề,02_Problem_Taxonomy.md,
@@ -74,6 +75,7 @@ F-BOO-01,Công thức/Định lý,Tiên đề đại số Bool,04_Formula_Handbo
 F-BOO-02,Công thức/Định lý,"Hàm Bool, phép toán, dạng nối rời chính tắc",04_Formula_Handbook.md,
 F-BOO-03,Công thức/Định lý,Biểu đồ Karnaugh (khung nhãn của nguồn),04_Formula_Handbook.md,
 F-BOO-04,Công thức/Định lý,"Tế bào, tế bào lớn, công thức đa thức tối tiểu",04_Formula_Handbook.md,
+F-BOO-06,Công thức/Định lý,Các luật suy ra từ tiên đề đại số Bool,04_Formula_Handbook.md,
 F-BOO-05,Công thức/Định lý,Cổng logic,04_Formula_Handbook.md,
 F-GRA-01,Công thức/Định lý,"Bậc, định lý bắt tay",04_Formula_Handbook.md,
 F-GRA-02,Công thức/Định lý,Ma trận kề,04_Formula_Handbook.md,
@@ -108,6 +110,7 @@ M-24,Phương pháp,Kiểm tra đẳng cấu,05_Method_Library.md,
 M-25,Phương pháp,Euler: kiểm tra điều kiện + Fleury,05_Method_Library.md,
 M-26,Phương pháp,Dijkstra dạng bảng,05_Method_Library.md,
 M-27,Phương pháp,Ford–Bellman dạng bảng,05_Method_Library.md,
+M-28,Phương pháp,Chứng minh trong đại số Bool tổng quát,05_Method_Library.md,
 LOG-01-E01,Ví dụ,Nhận biết mệnh đề; sơ cấp hay phức hợp,06_Example_Bank/06_1_Logic_Sets_Functions_Induction.md,SOURCE
 LOG-02-E01,Ví dụ,Lập bảng chân trị,06_Example_Bank/06_1_Logic_Sets_Functions_Induction.md,SOURCE
 LOG-02-E02,Ví dụ,"Hằng đúng, hằng sai — bẫy",06_Example_Bank/06_1_Logic_Sets_Functions_Induction.md,SOURCE
@@ -191,6 +194,21 @@ GRA-06-E02,Ví dụ,Dijkstra trên đồ thị có hướng cho bằng ma trận
 GRA-06-E03,Ví dụ,Dijkstra: đường đi ngắn nhất từ $a$ đến $z$,06_Example_Bank/06_6_Graphs.md,SOURCE
 GRA-07-E01,Ví dụ,Ford–Bellman phát hiện mạch âm,06_Example_Bank/06_6_Graphs.md,SOURCE
 GRA-07-E02,Ví dụ,Ford–Bellman hội tụ,06_Example_Bank/06_6_Graphs.md,SOURCE
+LOG-03-E03,Ví dụ,Đề S6 Câu 1a — Chứng minh tương đương có luật hấp thụ,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+LOG-04-E04,Ví dụ,Đề S6 Câu 1b — Chứng minh hằng đúng bằng quy tắc suy diễn,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+LOG-04-E05,Ví dụ,Đề S7 Câu 1 — Mô hình hóa và chứng minh suy luận lời văn,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+CNT-04-E02,Ví dụ,"Đề S6 Câu 2a, 2b — Tập con 6 phần tử; tập con có phần tử bé nhất cho trước",06_Example_Bank/06_7_Past_Exams.md,SOURCE
+CNT-04-E03,Ví dụ,"Đề S7 Câu 2 — Tập con 4 phần tử, phần tử bé nhất là 3",06_Example_Bank/06_7_Past_Exams.md,SOURCE
+SET-02-E02,Ví dụ,Đề S6 Câu 2c — Chứng minh tập $n$ phần tử có $2^n$ tập con,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+REC-02-E04,Ví dụ,Đề S6 Câu 3a — Hệ thức $a_n=a_{n-2}/4$,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+REC-02-E05,Ví dụ,Đề S7 Câu 3a — Cấp 1 cơ bản,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+REC-01-E04,Ví dụ,Đề S6 Câu 3b — Xâu nhị phân chứa hai số 0 liên tiếp,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+REC-01-E05,Ví dụ,Đề S7 Câu 3b — Số tập con của tập $n$ phần tử bằng hệ thức,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+POS-01-E02,Ví dụ,"Đề S6 Câu 4a, S7 Câu 4a — Chứng minh quan hệ thứ tự",06_Example_Bank/06_7_Past_Exams.md,SOURCE
+POS-04-E02,Ví dụ,"Đề S6 Câu 4b — min, max, inf, sup trong $(\mathbb Z^+,\mid)$",06_Example_Bank/06_7_Past_Exams.md,SOURCE
+POS-04-E03,Ví dụ,"Đề S7 Câu 4b — Phần tử nhỏ nhất, lớn nhất, inf, sup trong $(\wp(X),\subseteq)$",06_Example_Bank/06_7_Past_Exams.md,SOURCE
+BOO-05-E01,Ví dụ,Đề S6 Câu 5 — Chứng minh trong đại số Bool từ tiên đề,06_Example_Bank/06_7_Past_Exams.md,SOURCE
+BOO-03-E06,Ví dụ,"Đề S7 Câu 5 — Karnaugh, hai công thức tối tiểu",06_Example_Bank/06_7_Past_Exams.md,SOURCE
 T-01,Bẫy/Lỗi,Kéo theo có tiền đề sai; câu chứa biến,07_Common_Traps.md,
 T-02,Bẫy/Lỗi,De Morgan và phân phối sai chiều,07_Common_Traps.md,
 T-03,Bẫy/Lỗi,"Đảo, phản đảo, phủ định của kéo theo",07_Common_Traps.md,
@@ -222,3 +240,5 @@ T-28,Bẫy/Lỗi,Ford–Bellman: dùng giá trị cùng dòng; điều kiện d�
 T-29,Bẫy/Lỗi,Thứ tự từ điển: so độ dài trước,07_Common_Traps.md,
 T-30,Bẫy/Lỗi,Ma trận kề/trọng số: đọc sai hướng; không nêu quy ước khuyên,07_Common_Traps.md,
 T-31,Bẫy/Lỗi,Áp dụng công thức ngoài phạm vi slide,07_Common_Traps.md,
+T-32,Bẫy/Lỗi,Đại số Bool tổng quát: dùng luật chưa chứng minh hoặc dùng bảng chân trị,07_Common_Traps.md,
+T-33,Bẫy/Lỗi,min/max (trong $A$) khác inf/sup (trong cả poset),07_Common_Traps.md,

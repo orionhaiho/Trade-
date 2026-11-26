@@ -2,7 +2,7 @@
 
 Bộ công cụ tra cứu & giải bài **Cấu trúc rời rạc** (theo 5 chương slide của Phạm Thế Bảo) cho kỳ thi open-book.
 
-- **Bản dùng trong phòng thi:** `09_Publication/Discrete_Mathematics_Open_Book_Toolkit.pdf` (A4, in 2 mặt, 70 trang).
+- **Bản dùng trong phòng thi:** `09_Publication/Discrete_Mathematics_Open_Book_Toolkit.pdf` (A4, in 2 mặt, 82 trang; v1.1 có phân tích và lời giải 2 đề thi cũ).
 - **Trạng thái & giới hạn:** `00_Project_Control/00_Project_Status.md`, `00_Project_Control/00_Gap_And_Conflict_Report.md`.
 
 ## Cấu trúc
@@ -12,12 +12,13 @@ Bộ công cụ tra cứu & giải bài **Cấu trúc rời rạc** (theo 5 chư
 | `00_Project_Control/` | Kiểm kê nguồn, khoảng trống & mâu thuẫn, trạng thái dự án |
 | `00_Front_Matter.md` | Cách dùng, hệ thống mã, nhãn |
 | `01_Curriculum_Scope.md`, `01_Knowledge_Map.md` | Phạm vi, bản đồ kiến thức |
-| `02_Problem_Taxonomy.md`, `02_Identifier_Registry.csv` | 42 dạng bài; registry mã (sinh tự động) |
+| `00_Project_Control/00_Exam_Analysis.md` | Phân tích 2 đề thi cũ (khung đề, điểm theo chương, ưu tiên ôn) |
+| `02_Problem_Taxonomy.md`, `02_Identifier_Registry.csv` | 43 dạng bài; registry mã (sinh tự động) |
 | `03_Keyword_Index.md`, `03_Chapter_Map.md`, `03_Method_Index.md` | Chỉ mục tra cứu (keyword & method index sinh tự động) |
-| `04_Formula_Handbook.md`, `04_Formula_Registry.csv` | 40 công thức/định lý |
-| `05_Method_Library.md` | 27 phương pháp |
-| `06_Example_Bank/`, `06_Example_Catalog.md` | 83 ví dụ có lời giải + catalog |
-| `07_Common_Traps.md` | 31 bẫy/lỗi |
+| `04_Formula_Handbook.md`, `04_Formula_Registry.csv` | 41 công thức/định lý |
+| `05_Method_Library.md` | 28 phương pháp |
+| `06_Example_Bank/`, `06_Example_Catalog.md` | 98 ví dụ có lời giải (gồm 15 câu đề thi) + catalog |
+| `07_Common_Traps.md` | 33 bẫy/lỗi |
 | `08_Quick_Reference.md` | Tra cứu nhanh |
 | `09_Publication/` | `header.tex`, `build.py`, `.tex`, `.pdf` |
 | `10_Verification/` | Script kiểm chứng toán học & kiểm toán mã |
@@ -30,6 +31,7 @@ Yêu cầu: Python 3 (`sympy`, `networkx`), `pandoc` ≥ 3, TeX Live với `xela
 ```bash
 python3 10_Verification/verify_source_claims.py   # kiểm các kết quả trong slide (42 kiểm tra)
 python3 10_Verification/verify_examples.py        # kiểm mọi đáp số của ví dụ & biến thể (101 kiểm tra)
+python3 10_Verification/verify_exams.py           # kiểm lời giải 2 đề thi cũ (23 kiểm tra)
 python3 10_Verification/audit_ids.py              # mã trùng, liên kết gãy, cấu trúc A–L của ví dụ
 python3 09_Publication/build.py                   # sinh chỉ mục -> .tex -> .pdf (XeLaTeX 3 lượt)
 ```

@@ -26,7 +26,7 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 - **Dấu hiệu:** hai dạng mệnh đề nối bằng $\Leftrightarrow$ hoặc $\Rightarrow$.
 - **Kiểm tra trước:** mỗi bước phải nêu tên luật; "$\Rightarrow$" (hệ quả) khác "$\Leftrightarrow$".
 - **Kiến thức:** [F-LOG-02](#F-LOG-02), [F-LOG-03](#F-LOG-03). **Phương pháp:** [M-02](#M-02) (hoặc [M-01](#M-01) để đối chiếu).
-- **Ví dụ:** [LOG-03-E01](#LOG-03-E01), [LOG-03-E02](#LOG-03-E02). **Nguồn:** S1-p23–30.
+- **Ví dụ:** [LOG-03-E01](#LOG-03-E01), [LOG-03-E02](#LOG-03-E02), [LOG-03-E03](#LOG-03-E03) (đề S6). **Nguồn:** S1-p23–30; đề thi S6.
 
 ### LOG-04 · Chứng minh suy luận đúng (quy tắc suy diễn, phản chứng) {#LOG-04}
 
@@ -34,7 +34,7 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 - **Dấu hiệu:** danh sách tiền đề trên vạch ngang, kết luận dưới có dấu $\therefore$.
 - **Kiểm tra trước:** kết luận dạng kéo theo → có thể dùng phản chứng (thêm $\neg h$) hoặc đổi sang phản đảo.
 - **Kiến thức:** [F-LOG-04](#F-LOG-04). **Phương pháp:** [M-03](#M-03), [M-04](#M-04).
-- **Ví dụ:** [LOG-04-E01](#LOG-04-E01), [LOG-04-E02](#LOG-04-E02), [LOG-04-E03](#LOG-04-E03). **Nguồn:** S1-p31–54.
+- **Ví dụ:** [LOG-04-E01](#LOG-04-E01), [LOG-04-E02](#LOG-04-E02), [LOG-04-E03](#LOG-04-E03), [LOG-04-E04](#LOG-04-E04) (đề S6), [LOG-04-E05](#LOG-04-E05) (đề S7). **Nguồn:** S1-p31–54; đề thi S6, S7.
 
 ### LOG-05 · Suy luận sai — tìm phản ví dụ; bài toán lời văn {#LOG-05}
 
@@ -71,7 +71,7 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 
 - **Từ khóa:** "$P(X)$", "tập các tập con", "$A\times B$", "$|A\times B|$", "lực lượng".
 - **Kiểm tra trước:** $\emptyset\in P(X)$, $X\in P(X)$; $A\times B\neq B\times A$.
-- **Kiến thức:** [F-SET-02](#F-SET-02). **Ví dụ:** [SET-02-E01](#SET-02-E01). **Nguồn:** S1-p80–82.
+- **Kiến thức:** [F-SET-02](#F-SET-02). **Ví dụ:** [SET-02-E01](#SET-02-E01), [SET-02-E02](#SET-02-E02) (đề S6: chứng minh $2^n$). **Nguồn:** S1-p80–82; đề thi S6.
 
 ### FUN-01 · Ánh xạ: kiểm tra định nghĩa, ảnh và ảnh ngược {#FUN-01}
 
@@ -128,7 +128,8 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 
 - **Từ khóa:** "sắp xếp", "xếp hàng" (hoán vị); "chọn và sắp thứ tự", "lập số có $k$ chữ số khác nhau" (chỉnh hợp); "chọn nhóm", "tập con $k$ phần tử", "ủy ban" (tổ hợp).
 - **Kiểm tra trước:** có **thứ tự** không? có **lặp** không? (cây quyết định [M-14](#M-14)).
-- **Kiến thức:** [F-CNT-04](#F-CNT-04). **Ví dụ:** [CNT-04-E01](#CNT-04-E01). **Nguồn:** S2-p11–16.
+- **Kiến thức:** [F-CNT-04](#F-CNT-04). **Ví dụ:** [CNT-04-E01](#CNT-04-E01), [CNT-04-E02](#CNT-04-E02) (đề S6), [CNT-04-E03](#CNT-04-E03) (đề S7). **Nguồn:** S2-p11–16; đề thi S6, S7.
+- **Dạng đã ra thi:** "bao nhiêu tập con $k$ phần tử có phần tử bé nhất là $m$" ⇒ $C_{N-m}^{k-1}$ (chọn $k-1$ phần tử từ các số lớn hơn $m$).
 
 ### CNT-05 · Hoán vị lặp (sắp xếp có phần tử giống nhau) {#CNT-05}
 
@@ -147,14 +148,14 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 - **Từ khóa:** "tìm một hệ thức đệ qui cho $x_n$", "cầu thang", "tháp Hà Nội", "số cách", "chuỗi bit độ dài $n$".
 - **Kiểm tra trước:** các trường hợp phải **rời nhau và đầy đủ**; tìm đủ điều kiện ban đầu ($x_1$, $x_2$…).
 - **Kiến thức:** [F-CNT-01](#F-CNT-01) (nguyên lý cộng). **Phương pháp:** [M-16](#M-16).
-- **Ví dụ:** [REC-01-E01](#REC-01-E01), [REC-01-E02](#REC-01-E02), [REC-01-E03](#REC-01-E03). **Nguồn:** S2-p27–39.
+- **Ví dụ:** [REC-01-E01](#REC-01-E01), [REC-01-E02](#REC-01-E02), [REC-01-E03](#REC-01-E03), [REC-01-E04](#REC-01-E04) (đề S6), [REC-01-E05](#REC-01-E05) (đề S7). **Nguồn:** S2-p27–39; đề thi S6, S7.
 
 ### REC-02 · Giải hệ thức đệ qui tuyến tính thuần nhất (cấp 1, 2) {#REC-02}
 
 - **Từ khóa:** "giải hệ thức", "vế phải = 0", "tìm nghiệm tổng quát", "nghiệm riêng thỏa $x_0, x_1$".
 - **Kiểm tra trước:** viết đúng PTĐT (bậc = cấp); nghiệm kép → $(C_1+nC_2)\lambda_0^n$.
 - **Kiến thức:** [F-REC-01](#F-REC-01), [F-REC-02](#F-REC-02). **Phương pháp:** [M-17](#M-17).
-- **Ví dụ:** [REC-02-E01](#REC-02-E01), [REC-02-E02](#REC-02-E02), [REC-02-E03](#REC-02-E03). **Nguồn:** S2-p41–46.
+- **Ví dụ:** [REC-02-E01](#REC-02-E01), [REC-02-E02](#REC-02-E02), [REC-02-E03](#REC-02-E03), [REC-02-E04](#REC-02-E04) (đề S6), [REC-02-E05](#REC-02-E05) (đề S7). **Nguồn:** S2-p41–46; đề thi S6, S7.
 
 ### REC-03 · Giải hệ thức không thuần nhất, vế phải $f_n=\beta^nP_r(n)$ {#REC-03}
 
@@ -196,7 +197,7 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 - **Từ khóa:** "có phải poset", "quan hệ thứ tự", "thứ tự toàn phần / tuyến tính", "so sánh được".
 - **Kiểm tra trước:** cần **phản xạ + phản xứng + bắc cầu**; tập nguồn ($\mathbb Z$ hay $\mathbb Z^+$) quyết định phản xứng của "|".
 - **Kiến thức:** [F-POS-01](#F-POS-01). **Phương pháp:** [M-18](#M-18).
-- **Ví dụ:** [POS-01-E01](#POS-01-E01). **Nguồn:** S3-p28–35.
+- **Ví dụ:** [POS-01-E01](#POS-01-E01), [POS-01-E02](#POS-01-E02) (đề S6, S7). **Nguồn:** S3-p28–35; đề thi S6, S7.
 
 ### POS-02 · Thứ tự từ điển {#POS-02}
 
@@ -216,7 +217,7 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 - **Từ khóa:** "chặn trên / chặn dưới của $A$", "chặn trên nhỏ nhất", "chặn dưới lớn nhất", "sup", "inf", "$a\vee b$, $a\wedge b$".
 - **Kiểm tra trước:** chặn có thể nằm ngoài $A$; sup có thể không tồn tại.
 - **Kiến thức:** [F-POS-03](#F-POS-03). **Phương pháp:** [M-20](#M-20).
-- **Ví dụ:** [POS-04-E01](#POS-04-E01). **Nguồn:** S3-p50–53.
+- **Ví dụ:** [POS-04-E01](#POS-04-E01), [POS-04-E02](#POS-04-E02) (đề S6), [POS-04-E03](#POS-04-E03) (đề S7). **Nguồn:** S3-p50–53; đề thi S6, S7.
 
 ### POS-05 · Sắp xếp topo {#POS-05}
 
@@ -243,7 +244,14 @@ Mỗi dạng: **Từ khóa** (cách đề hỏi) · **Dấu hiệu** · **Kiểm
 - **Từ khóa:** "tìm (tất cả) công thức đa thức tối tiểu", "tối thiểu hóa", "rút gọn hàm Bool", "tế bào lớn".
 - **Kiểm tra trước:** liệt kê **đủ** tế bào lớn; tế bào bắt buộc; ô còn lại có thể có nhiều cách phủ → so sánh độ đơn giản.
 - **Kiến thức:** [F-BOO-03](#F-BOO-03), [F-BOO-04](#F-BOO-04). **Phương pháp:** [M-22](#M-22).
-- **Ví dụ:** [BOO-03-E01](#BOO-03-E01) … [BOO-03-E05](#BOO-03-E05). **Nguồn:** S4-p33–65.
+- **Ví dụ:** [BOO-03-E01](#BOO-03-E01) … [BOO-03-E05](#BOO-03-E05), [BOO-03-E06](#BOO-03-E06) (đề S7). **Nguồn:** S4-p33–65; đề thi S7.
+
+### BOO-05 · Chứng minh tính chất trong đại số Bool từ tiên đề {#BOO-05}
+- **Từ khóa:** "Giả sử … là một đại số Bool, chứng minh rằng…", "nếu $x\vee y=0$ thì…", "chứng minh luật hấp thụ / De Morgan trong đại số Bool".
+- **Dấu hiệu:** đại số Bool **tổng quát** $(A,\wedge,\vee)$, không cho bảng giá trị.
+- **Kiểm tra trước:** chỉ được dùng 5 tiên đề (S4-p6–7) và các luật đã tự chứng minh; bảng chân trị trên $\{0,1\}$ **không** đủ.
+- **Kiến thức:** [F-BOO-01](#F-BOO-01), [F-BOO-06](#F-BOO-06). **Phương pháp:** [M-28](#M-28).
+- **Ví dụ:** [BOO-05-E01](#BOO-05-E01) (đề S6). **Nguồn:** S4-p5–9 (tiên đề); đề thi S6. *Dạng này có trong đề thi nhưng slide không có ví dụ.*
 
 ### BOO-04 · Mạng logic: vẽ mạch, đọc mạch, thiết kế mạch công tắc {#BOO-04}
 

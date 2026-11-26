@@ -1,21 +1,22 @@
 # 00 — Project Status
 
-**Trạng thái tổng: `READY FOR REVIEW`** (nội dung theo slide đã hoàn chỉnh và kiểm chứng; phạm vi thi và tần suất dạng bài còn **chờ** đề cương/đề thi — GAP-01, GAP-02).
+**Trạng thái tổng: `READY FOR REVIEW`** — v1.1 (2026-11-26): đã bổ sung 2 đề thi cũ S6, S7 (phân tích đề, 15 ví dụ lời giải, dạng mới BOO-05). **Chặn:** cả hai đề là thi **không dùng tài liệu** (CON-07) — cần người dùng xác nhận quy chế; vẫn chưa có đề cương (GAP-01).
 
 | Hạng mục | Trạng thái | Nguồn đầu vào | Kiểm tra còn thiếu | Ghi chú |
 |---|---|---|---|---|
 | 00 Source Inventory, Gap & Conflict | COMPLETE | S0–S5 | — | 13 lỗi nguồn (ERR), 6 mâu thuẫn quy ước (CON), 10 khoảng trống (GAP) |
 | 01 Curriculum Scope, Knowledge Map | READY FOR REVIEW | S1–S5 | Xác nhận phạm vi thi (GAP-01) | Phạm vi thi đang là **giả định** |
-| 02 Taxonomy (42 dạng) + Identifier Registry | COMPLETE | S1–S5 | — | Registry sinh tự động từ heading |
+| Phân tích đề thi cũ (S6, S7) | READY FOR REVIEW | S6, S7 | Thêm đề để thống kê tin cậy | Khung 5 câu; không có đồ thị |
+| 02 Taxonomy (43 dạng) + Identifier Registry | COMPLETE | S1–S5 | — | Registry sinh tự động từ heading |
 | 03 Keyword / Chapter / Method Index | COMPLETE | 02, 04, 05 | Thử nghiệm tra cứu thực tế 15–30 s | 64 từ khóa, có cột "Phân biệt" |
-| 04 Formula Handbook (40 mục) + Registry | COMPLETE | S1–S5 | — | Mỗi mục có điều kiện, nguồn, trạng thái |
-| 05 Method Library (27 phương pháp) | COMPLETE | S1–S5 | — | Chỉ phương pháp có trong slide |
-| 06 Example Bank (83 ví dụ) + Catalog | COMPLETE | S1–S5 | — | 66 đề từ slide, 17 [AI-GENERATED PRACTICE]; đủ mục A–L |
-| 07 Common Traps (31 bẫy) | COMPLETE | S1–S5 + phản ví dụ | — | |
+| 04 Formula Handbook (41 mục) + Registry | COMPLETE | S1–S5 | — | Mỗi mục có điều kiện, nguồn, trạng thái |
+| 05 Method Library (28 phương pháp) | COMPLETE | S1–S5 | — | Chỉ phương pháp có trong slide |
+| 06 Example Bank (98 ví dụ) + Catalog | COMPLETE | S1–S7 | — | 66 đề từ slide, 15 từ đề thi, 17 [AI-GENERATED PRACTICE]; đủ mục A–L |
+| 07 Common Traps (33 bẫy) | COMPLETE | S1–S5 + phản ví dụ | — | |
 | 08 Quick Reference | COMPLETE | 02–07 | — | |
-| 09 Publication: `.tex` + `.pdf` (A4, 2 mặt) | COMPLETE | Markdown | Đọc soát toàn bộ 70 trang bằng mắt (đã soát mẫu ~10 trang) | 0 tham chiếu gãy, 0 thiếu glyph, 0 tràn lề > 10 pt |
+| 09 Publication: `.tex` + `.pdf` (A4, 2 mặt) | COMPLETE | Markdown | Đọc soát toàn bộ 82 trang bằng mắt (đã soát mẫu ~10 trang) | 0 tham chiếu gãy, 0 thiếu glyph, 0 tràn lề > 10 pt |
 | 09 Publication: `.docx` | NOT STARTED (có chủ đích) | — | — | Môi trường không có công cụ hiển thị DOCX để kiểm tra công thức; `\pageref` không chuyển sang DOCX ⇒ không tạo để tránh bản kém chất lượng |
-| 10 Verification | COMPLETE | — | — | `verify_source_claims.py` 42/42; `verify_examples.py` 101/101; `audit_ids.py` 0 lỗi |
+| 10 Verification | COMPLETE | — | — | `verify_source_claims.py` 42/42; `verify_examples.py` 101/101; `verify_exams.py` 23/23; `audit_ids.py` 0 lỗi |
 
 ## Acceptance checklist (spec §8.6)
 

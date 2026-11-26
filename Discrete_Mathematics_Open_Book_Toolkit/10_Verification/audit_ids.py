@@ -3,7 +3,7 @@ Chạy từ thư mục gốc toolkit: python3 10_Verification/audit_ids.py"""
 import re, glob, os, sys, collections
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 FILES = ['00_Front_Matter.md', '02_Problem_Taxonomy.md', '03_Keyword_Index.md', '03_Chapter_Map.md', '03_Method_Index.md',
-         '04_Formula_Handbook.md', '05_Method_Library.md', '06_Example_Catalog.md', '07_Common_Traps.md', '08_Quick_Reference.md'] + sorted(glob.glob('06_Example_Bank/*.md'))
+         '04_Formula_Handbook.md', '05_Method_Library.md', '06_Example_Catalog.md', '07_Common_Traps.md', '08_Quick_Reference.md', '00_Project_Control/00_Exam_Analysis.md'] + sorted(glob.glob('06_Example_Bank/*.md'))
 anchors = collections.Counter(); refs = collections.defaultdict(set); text = {}
 for f in FILES:
     s = open(f, encoding='utf-8').read(); text[f] = s

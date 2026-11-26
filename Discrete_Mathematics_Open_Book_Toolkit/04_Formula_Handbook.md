@@ -306,6 +306,21 @@ $(A,\wedge,\vee)$, $A\ne\emptyset$: giao hoán, kết hợp, phân phối (cả 
 - **Đơn giản hơn**: $F=m_1\vee\dots\vee m_k$ đơn giản hơn $G=M_1\vee\dots\vee M_l$ nếu có đơn ánh $h$ với mỗi $m_i$ có số từ đơn $\le$ số từ đơn của $M_{h(i)}$. **Tối tiểu**: không có công thức thực sự đơn giản hơn.
 - *Nguồn:* S4-p20–21, p27, p33. *Trạng thái:* SV.
 
+### F-BOO-06 · Các luật suy ra từ tiên đề đại số Bool {#F-BOO-06}
+
+Mỗi luật dưới đây chứng minh được từ 5 tiên đề ([F-BOO-01](#F-BOO-01)); khi đề yêu cầu "chứng minh trong đại số Bool" phải chứng minh lại luật nào được dùng.
+
+| Luật | Phát biểu | Chứng minh gọn |
+|---|---|---|
+| Lũy đẳng | $x\vee x=x$, $x\wedge x=x$ | $x\vee x=(x\vee x)\wedge1=(x\vee x)\wedge(x\vee\bar x)=x\vee(x\wedge\bar x)=x\vee0=x$ |
+| Thống trị | $x\wedge0=0$, $x\vee1=1$ | $x\wedge0=(x\wedge0)\vee(x\wedge\bar x)=x\wedge(0\vee\bar x)=x\wedge\bar x=0$ |
+| Hấp thụ | $x\wedge(x\vee y)=x$, $x\vee(x\wedge y)=x$ | $x\wedge(x\vee y)=(x\vee0)\wedge(x\vee y)=x\vee(0\wedge y)=x$ |
+| Bù duy nhất | $x\vee y=1$ và $x\wedge y=0$ ⇒ $y=\bar x$ | $y=y\wedge(x\vee\bar x)=(y\wedge x)\vee(y\wedge\bar x)=0\vee(y\wedge\bar x)=(x\wedge\bar x)\vee(y\wedge\bar x)=(x\vee y)\wedge\bar x=\bar x$ |
+| Bù kép | $\bar{\bar x}=x$ | $x$ là bù của $\bar x$ + bù duy nhất |
+| De Morgan | $\overline{x\vee y}=\bar x\wedge\bar y$ | kiểm $(x\vee y)\vee(\bar x\wedge\bar y)=1$ và $(x\vee y)\wedge(\bar x\wedge\bar y)=0$, rồi dùng bù duy nhất |
+
+- *Ví dụ:* [BOO-05-E01](#BOO-05-E01). *Nguồn:* tiên đề S4-p6–7; các chứng minh là bổ sung của toolkit **[CROSS-CHECKED]** (kiểm trên $\{0,1\}$ và $P(\{1,2,3\})$). *Trạng thái:* CC.
+
 ### F-BOO-05 · Cổng logic {#F-BOO-05}
 
 | Cổng | Biểu thức | Ra = 1 khi |

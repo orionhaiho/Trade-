@@ -156,3 +156,12 @@ Mỗi mục: **Tình huống · Vì sao sai · Cách sửa · Đối chiếu · 
 
 - **Tình huống:** PTĐT có nghiệm phức; hệ thức cấp 3; Floyd; Quine–McCluskey.
 - **Cách sửa:** slide chỉ có nghiệm thực, cấp $\le2$, Dijkstra/Ford–Bellman, Karnaugh (GAP-05/06/07). Nếu gặp trong đề, trình bày bằng kiến thức bổ sung và ghi rõ là ngoài slide. **Liên quan:** [REC-02](#REC-02), [GRA-06](#GRA-06), [BOO-03](#BOO-03).
+
+### T-32 · Đại số Bool tổng quát: dùng luật chưa chứng minh hoặc dùng bảng chân trị {#T-32}
+- **Tình huống:** đề "Giả sử $\mathcal A$ là đại số Bool, chứng minh…" nhưng bài làm dùng luật hấp thụ/thống trị như hiển nhiên, hoặc lập bảng trên $\{0,1\}$.
+- **Vì sao sai:** slide chỉ cho 5 tiên đề; $\{0,1\}$ chỉ là **một** đại số Bool.
+- **Cách sửa:** [M-28](#M-28), chứng minh bổ đề từ tiên đề ([F-BOO-06](#F-BOO-06)). **Liên quan:** [BOO-05](#BOO-05). **Căn cứ:** S4-p5–7; đề S6 Câu 5.
+
+### T-33 · min/max (trong $A$) khác inf/sup (trong cả poset) {#T-33}
+- **Tình huống:** đề S6, S7 hỏi đồng thời min, max, inf, sup; tìm sup trong $A$ hoặc kết luận "không có inf" vì inf $\notin A$; dùng thứ tự $\le$ thay cho "|".
+- **Cách sửa:** min/max phải **thuộc $A$** và so sánh được với mọi phần tử của $A$ **theo quan hệ đề cho**; inf/sup tìm trong **toàn bộ** tập nền ($\mathbb Z^+$, $\wp(X)$). Trong $(\mathbb Z^+,\mid)$: inf = ƯCLN, sup = BCNN; trong $(\wp(X),\subseteq)$: inf = giao, sup = hợp. **Liên quan:** [POS-04](#POS-04), [POS-04-E02](#POS-04-E02). **Căn cứ:** S3-p50–53; đề S6 Câu 4b, S7 Câu 4b.

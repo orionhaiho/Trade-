@@ -17,6 +17,8 @@
 
 **Nhãn trong ví dụ:** **D1/D2/D3** = cơ bản/trung bình/nâng cao; **V0** chuẩn, **V1** đổi dữ kiện, **V2** đổi cách diễn đạt, **V3** kết hợp kiến thức, **V4** trường hợp đặc biệt/bẫy. **[SV]** = đề lấy từ slide; **[AI-GENERATED PRACTICE]** = đề do bộ tài liệu tạo thêm (không phải đề của giảng viên); **[CC]** = lời giải đã kiểm tra độc lập bằng máy tính; **[INFERRED]** = suy luận, nguồn không nói trực tiếp; **[CONFLICT]** = nguồn mâu thuẫn.
 
-**Phạm vi:** 5 chương slide *Cấu trúc rời rạc* (Phạm Thế Bảo). Chưa có đề cương thi/đề thi cũ ⇒ phạm vi thi là **giả định** (xem phụ lục Khoảng trống & mâu thuẫn). Không có thống kê tần suất dạng bài.
+**Phạm vi:** 5 chương slide *Cấu trúc rời rạc* (Phạm Thế Bảo) + 2 đề thi cũ (S6 2017–18, S7 2023–24) — xem chương **Phân tích đề thi cũ** ngay sau mục lục từ khóa. Mục có nhãn **[ĐỀ THI]** trong mục lục từ khóa là dạng đã ra thi.
+
+**LƯU Ý QUY CHẾ:** cả hai đề cũ đều ghi *"Sinh viên không được sử dụng tài liệu"* (CON-07). Hãy xác nhận kỳ thi của bạn có cho mang tài liệu không; nếu không, dùng bộ này để ôn tập.
 
 **Ký hiệu:** phủ định $\neg p$ (= $\bar p$ trong slide); bù Bool $\bar x$; thứ tự $\preceq$; $\mathbb N=\{0,1,2,\dots\}$.

@@ -1,6 +1,6 @@
 # Danh mục ví dụ (Example Catalog) {#catalog}
 
-Tổng số: **83 ví dụ**; trong đó 17 ví dụ **[AI-GENERATED PRACTICE]**, còn lại đề lấy từ slide. Cột "Trang" là số trang trong bản PDF.
+Tổng số: **98 ví dụ**; trong đó 17 ví dụ **[AI-GENERATED PRACTICE]**, còn lại đề lấy từ slide. Cột "Trang" là số trang trong bản PDF.
 
 | Mã | Tên | Độ khó · Biến thể · Nguồn đề | Trang |
 |--------|--------------------|-------------|---|
@@ -87,3 +87,18 @@ Tổng số: **83 ví dụ**; trong đó 17 ví dụ **[AI-GENERATED PRACTICE]**
 | [GRA-06-E03](#GRA-06-E03) | Dijkstra: đường đi ngắn nhất từ $a$ đến $z$ | D2 · V1 · Đề [SV] S5-p71 | \pageref{GRA-06-E03} |
 | [GRA-07-E01](#GRA-07-E01) | Ford–Bellman phát hiện mạch âm | D3 · V4 · Đề [SV] S5-p75 | \pageref{GRA-07-E01} |
 | [GRA-07-E02](#GRA-07-E02) | Ford–Bellman hội tụ | D2 · V0 · Đề [SV] S5-p84 | \pageref{GRA-07-E02} |
+| [LOG-03-E03](#LOG-03-E03) | Đề S6 Câu 1a — Chứng minh tương đương có luật hấp thụ | D2 · V0 · Đề [SV] S6-C1a (1,0 đ) | \pageref{LOG-03-E03} |
+| [LOG-04-E04](#LOG-04-E04) | Đề S6 Câu 1b — Chứng minh hằng đúng bằng quy tắc suy diễn | D2 · V2 · Đề [SV] S6-C1b (1,0 đ) | \pageref{LOG-04-E04} |
+| [LOG-04-E05](#LOG-04-E05) | Đề S7 Câu 1 — Mô hình hóa và chứng minh suy luận lời văn | D2 · V2 · Đề [SV] S7-C1 (2,0 đ) | \pageref{LOG-04-E05} |
+| [CNT-04-E02](#CNT-04-E02) | Đề S6 Câu 2a, 2b — Tập con 6 phần tử; tập con có phần tử bé nhất cho trước | D2 · V0 · Đề [SV] S6-C2a,b (1,5 đ) | \pageref{CNT-04-E02} |
+| [CNT-04-E03](#CNT-04-E03) | Đề S7 Câu 2 — Tập con 4 phần tử, phần tử bé nhất là 3 | D1 · V1 · Đề [SV] S7-C2 (2,0 đ) | \pageref{CNT-04-E03} |
+| [SET-02-E02](#SET-02-E02) | Đề S6 Câu 2c — Chứng minh tập $n$ phần tử có $2^n$ tập con | D2 · V3 · Đề [SV] S6-C2c (1,0 đ) | \pageref{SET-02-E02} |
+| [REC-02-E04](#REC-02-E04) | Đề S6 Câu 3a — Hệ thức $a_n=a_{n-2}/4$ | D2 · V4 · Đề [SV] S6-C3a (1,0 đ) | \pageref{REC-02-E04} |
+| [REC-02-E05](#REC-02-E05) | Đề S7 Câu 3a — Cấp 1 cơ bản | D1 · V1 · Đề [SV] S7-C3a (1,0 đ) | \pageref{REC-02-E05} |
+| [REC-01-E04](#REC-01-E04) | Đề S6 Câu 3b — Xâu nhị phân chứa hai số 0 liên tiếp | D3 · V3 · Đề [SV] S6-C3b (1,0 đ) | \pageref{REC-01-E04} |
+| [REC-01-E05](#REC-01-E05) | Đề S7 Câu 3b — Số tập con của tập $n$ phần tử bằng hệ thức | D1 · V2 · Đề [SV] S7-C3b (1,0 đ) | \pageref{REC-01-E05} |
+| [POS-01-E02](#POS-01-E02) | Đề S6 Câu 4a, S7 Câu 4a — Chứng minh quan hệ thứ tự | D1 · V0 · Đề [SV] S6-C4a, S7-C4a (2 × 1,0 đ) | \pageref{POS-01-E02} |
+| [POS-04-E02](#POS-04-E02) | Đề S6 Câu 4b — min, max, inf, sup trong $(\mathbb Z^+,\mid)$ | D2 · V4 · Đề [SV] S6-C4b (1,5 đ) | \pageref{POS-04-E02} |
+| [POS-04-E03](#POS-04-E03) | Đề S7 Câu 4b — Phần tử nhỏ nhất, lớn nhất, inf, sup trong $(\wp(X),\subseteq)$ | D2 · V1 · Đề [SV] S7-C4b (1,0 đ) | \pageref{POS-04-E03} |
+| [BOO-05-E01](#BOO-05-E01) | Đề S6 Câu 5 — Chứng minh trong đại số Bool từ tiên đề | D3 · V0 · Đề [SV] S6-C5 (1,0 đ) | \pageref{BOO-05-E01} |
+| [BOO-03-E06](#BOO-03-E06) | Đề S7 Câu 5 — Karnaugh, hai công thức tối tiểu | D2 · V0 · Đề [SV] S7-C5 (2,0 đ) | \pageref{BOO-03-E06} |

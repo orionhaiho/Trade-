@@ -157,7 +157,7 @@
 \subtitle{Bộ công cụ tra cứu và giải bài Cấu trúc rời rạc (theo slide
 Phạm Thế Bảo, 5 chương)}
 \author{}
-\date{Phiên bản 1.0 --- 2026-11-12}
+\date{Phiên bản 1.1 --- 2026-11-26 (bổ sung 2 đề thi cũ)}
 
 \begin{document}
 \frontmatter
@@ -219,9 +219,14 @@ viên); \textbf{{[}CC{]}} = lời giải đã kiểm tra độc lập bằng má
 \textbf{{[}INFERRED{]}} = suy luận, nguồn không nói trực tiếp;
 \textbf{{[}CONFLICT{]}} = nguồn mâu thuẫn.
 
-\textbf{Phạm vi:} 5 chương slide \emph{Cấu trúc rời rạc} (Phạm Thế Bảo).
-Chưa có đề cương thi/đề thi cũ ⇒ phạm vi thi là \textbf{giả định} (xem
-phụ lục Khoảng trống \& mâu thuẫn). Không có thống kê tần suất dạng bài.
+\textbf{Phạm vi:} 5 chương slide \emph{Cấu trúc rời rạc} (Phạm Thế Bảo)
++ 2 đề thi cũ (S6 2017--18, S7 2023--24) --- xem chương \textbf{Phân
+tích đề thi cũ} ngay sau mục lục từ khóa. Mục có nhãn \textbf{{[}ĐỀ
+THI{]}} trong mục lục từ khóa là dạng đã ra thi.
+
+\textbf{LƯU Ý QUY CHẾ:} cả hai đề cũ đều ghi \emph{``Sinh viên không
+được sử dụng tài liệu''} (CON-07). Hãy xác nhận kỳ thi của bạn có cho
+mang tài liệu không; nếu không, dùng bộ này để ôn tập.
 
 \textbf{Ký hiệu:} phủ định \(\neg p\) (= \(\bar p\) trong slide); bù
 Bool \(\bar x\); thứ tự \(\preceq\); \(\mathbb N=\{0,1,2,\dots\}\).
@@ -274,6 +279,9 @@ chia \(k\) vật giống nhau cho \(n\) người / hộp & &
 \pageref{CNT-06} \\
 chứng minh đẳng thức tập hợp & \(A\setminus(B\cup C)=\dots\) &
 \protect\hyperlink{SET-01}{SET-01} & & \pageref{SET-01} \\
+chứng minh số tập con là \(2^n\) {[}ĐỀ THI{]} & quy nạp hoặc nguyên lý
+nhân & \protect\hyperlink{SET-02}{SET-02} & dạng hệ thức → REC-01 &
+\pageref{SET-02} \\
 chứng minh suy luận, \(\therefore\), quy tắc suy diễn & tiền đề / vạch
 ngang / kết luận & \protect\hyperlink{LOG-04}{LOG-04} & nghi sai →
 LOG-05 & \pageref{LOG-04} \\
@@ -312,6 +320,9 @@ Euler, đi qua mỗi cạnh đúng một lần, vẽ một nét, Königsberg & &
 Fleury & & \protect\hyperlink{GRA-05}{GRA-05} & & \pageref{GRA-05} \\
 Ford--Bellman, trọng số âm, mạch âm & &
 \protect\hyperlink{GRA-07}{GRA-07} & & \pageref{GRA-07} \\
+giả sử \ldots{} là đại số Bool, chứng minh rằng\ldots{} {[}ĐỀ THI{]} &
+đại số Bool tổng quát & \protect\hyperlink{BOO-05}{BOO-05} & hàm Bool cụ
+thể → BOO-01/03 & \pageref{BOO-05} \\
 giải hệ thức đệ qui, vế phải = 0 & thuần nhất &
 \protect\hyperlink{REC-02}{REC-02} & & \pageref{REC-02} \\
 hàm Bool, bảng chân trị, bỏ phiếu & mô tả bằng lời &
@@ -340,6 +351,10 @@ ma trận kề & & \protect\hyperlink{GRA-02}{GRA-02} & ma trận trọng số �
 GRA-06 & \pageref{GRA-02} \\
 mệnh đề? sơ cấp / phức hợp & danh sách câu nói &
 \protect\hyperlink{LOG-01}{LOG-01} & & \pageref{LOG-01} \\
+min, max, inf, sup của tập \(A\) {[}ĐỀ THI{]} & trong
+\((\mathbb Z^+,\mid)\) hoặc \((\wp(X),\subseteq)\) &
+\protect\hyperlink{POS-04}{POS-04} & inf = ƯCLN / giao; sup = BCNN / hợp
+& \pageref{POS-04} \\
 nguyên lý cộng / nhân, có bao nhiêu cách & các bước hoặc các phương án &
 \protect\hyperlink{CNT-01}{CNT-01} & chọn nhóm → CNT-04 &
 \pageref{CNT-01} \\
@@ -368,6 +383,10 @@ số nghiệm nguyên không âm \(x_1+\dots+x_n=k\) & ràng buộc \(\ge,\le,>\
 & \protect\hyperlink{CNT-06}{CNT-06} & & \pageref{CNT-06} \\
 suy luận có đúng không, phản ví dụ & &
 \protect\hyperlink{LOG-05}{LOG-05} & & \pageref{LOG-05} \\
+tập con \(k\) phần tử, phần tử bé nhất / lớn nhất là \(m\) {[}ĐỀ THI{]}
+& chọn phần còn lại từ số lớn hơn \(m\) &
+\protect\hyperlink{CNT-04}{CNT-04} & \(C_{N-m}^{k-1}\) &
+\pageref{CNT-04} \\
 thiết kế mạch cầu dao / công tắc / đèn & &
 \protect\hyperlink{BOO-04}{BOO-04} & & \pageref{BOO-04} \\
 thứ tự lượng từ \(\forall x\exists y\) / \(\exists y\forall x\) & &
@@ -391,7 +410,205 @@ vế phải đa thức / \(\beta^n P(n)\), nghiệm riêng & không thuần nh�
 \protect\hyperlink{REC-03}{REC-03} & & \pageref{REC-03} \\
 vế phải là tổng nhiều dạng & nhiều \(\beta\) khác nhau &
 \protect\hyperlink{REC-04}{REC-04} & & \pageref{REC-04} \\
+xâu nhị phân chứa / không chứa hai số 0 liên tiếp {[}ĐỀ THI{]} & &
+\protect\hyperlink{REC-01}{REC-01} & chứa: thêm hạng tử \(2^{n-2}\) &
+\pageref{REC-01} \\
 \end{longtable}
+
+\hypertarget{exam-analysis}{%
+\chapter{Phân tích đề thi cũ (Exam Analysis)}\label{exam-analysis}}
+
+\textbf{Dữ liệu:} 2 đề (ảnh chụp người dùng cung cấp ngày 2026-11-26).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Mã
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Đề
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Học phần
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Thời gian
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ghi chú
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+S6 & Đề số 01, HK I 2017--2018, ĐH Sài Gòn, lớp DCT1171 & \emph{Toán rời
+rạc}, mã 841102 & 90 phút & \textbf{``Sinh viên không được sử dụng tài
+liệu''} \\
+S7 & Đề số 2, HK I 2023--2024, ĐH Sài Gòn, đại học chính quy & \emph{Cấu
+trúc rời rạc}, mã 841403 & 90 phút & \textbf{``Sinh viên KHÔNG sử dụng
+tài liệu''} \\
+\end{longtable}
+
+\begin{quote}
+\textbf{{[}CONFLICT{]} CON-07 --- quan trọng:} cả hai đề là \textbf{thi
+đóng (không dùng tài liệu)}, trái với giả định open-book của spec S0.
+Nếu kỳ thi của bạn cũng như vậy, bộ tài liệu này dùng để \textbf{ôn tập}
+(học thuộc phần Tra cứu nhanh, luyện ví dụ), không mang vào phòng thi
+được. Cần xác nhận quy chế kỳ thi của bạn.
+\end{quote}
+
+\hypertarget{cux1ea5u-truxfac-ux111ux1ec1-cux1ea3-hai-ux111ux1ec1-cuxf9ng-khung-5-cuxe2u}{%
+\section{Cấu trúc đề: cả hai đề cùng khung 5
+câu}\label{cux1ea5u-truxfac-ux111ux1ec1-cux1ea3-hai-ux111ux1ec1-cuxf9ng-khung-5-cuxe2u}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Câu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+S6 (2017--18)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Điểm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dạng
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+S7 (2023--24)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Điểm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Dạng
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & a. Chứng minh tương đương logic & 1,0 &
+\protect\hyperlink{LOG-03}{LOG-03} →
+\protect\hyperlink{LOG-03-E03}{LOG-03-E03} & a. Mô hình hóa suy luận lời
+văn & 1,0 & \protect\hyperlink{LOG-04}{LOG-04} →
+\protect\hyperlink{LOG-04-E05}{LOG-04-E05} \\
+& b. Chứng minh hằng đúng bằng quy tắc suy luận & 1,0 &
+\protect\hyperlink{LOG-04}{LOG-04} →
+\protect\hyperlink{LOG-04-E04}{LOG-04-E04} & b. Chứng minh kết luận &
+1,0 & \protect\hyperlink{LOG-04-E05}{LOG-04-E05} \\
+2 & a, b. Số tập con 6 phần tử; phần tử bé nhất là 4 & 1,5 &
+\protect\hyperlink{CNT-04}{CNT-04} →
+\protect\hyperlink{CNT-04-E02}{CNT-04-E02} & a, b. Số tập con 4 phần tử;
+phần tử bé nhất là 3 & 2,0 & \protect\hyperlink{CNT-04}{CNT-04} →
+\protect\hyperlink{CNT-04-E03}{CNT-04-E03} \\
+& c.~Chứng minh số tập con là \(2^n\) & 1,0 &
+\protect\hyperlink{SET-02}{SET-02} →
+\protect\hyperlink{SET-02-E02}{SET-02-E02} & & & \\
+3 & a. Giải \(a_n=a_{n-2}/4\) & 1,0 & \protect\hyperlink{REC-02}{REC-02}
+→ \protect\hyperlink{REC-02-E04}{REC-02-E04} & a. Giải \(a_n=2a_{n-1}\)
+& 1,0 & \protect\hyperlink{REC-02}{REC-02} →
+\protect\hyperlink{REC-02-E05}{REC-02-E05} \\
+& b. Lập hệ thức: xâu nhị phân chứa ``00'' & 1,0 &
+\protect\hyperlink{REC-01}{REC-01} →
+\protect\hyperlink{REC-01-E04}{REC-01-E04} & b. Lập hệ thức: số tập con
+& 1,0 & \protect\hyperlink{REC-01}{REC-01} →
+\protect\hyperlink{REC-01-E05}{REC-01-E05} \\
+4 & a. Chứng minh ``\textbar{}'' là thứ tự trên \(\mathbb Z^+\) & 1,0 &
+\protect\hyperlink{POS-01}{POS-01} →
+\protect\hyperlink{POS-01-E02}{POS-01-E02} & a. Chứng minh
+``\(\subseteq\)'' là thứ tự trên \(\wp(X)\) & 1,0 &
+\protect\hyperlink{POS-01-E02}{POS-01-E02} \\
+& b. min, max, inf, sup & 1,5 & \protect\hyperlink{POS-04}{POS-04} →
+\protect\hyperlink{POS-04-E02}{POS-04-E02} & b. nhỏ nhất, lớn nhất, inf,
+sup & 1,0 & \protect\hyperlink{POS-04}{POS-04} →
+\protect\hyperlink{POS-04-E03}{POS-04-E03} \\
+5 & Chứng minh trong đại số Bool từ tiên đề & 1,0 &
+\protect\hyperlink{BOO-05}{BOO-05} →
+\protect\hyperlink{BOO-05-E01}{BOO-05-E01} & Karnaugh tối tiểu & 2,0 &
+\protect\hyperlink{BOO-03}{BOO-03} →
+\protect\hyperlink{BOO-03-E06}{BOO-03-E06} \\
+\end{longtable}
+
+\hypertarget{ux111iux1ec3m-theo-chux1b0ux1a1ng}{%
+\section{Điểm theo chương}\label{ux111iux1ec3m-theo-chux1b0ux1a1ng}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Chương
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+S6
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+S7
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nhận xét
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+I. Cơ sở logic & 2,0 (+1,0 tập hợp ở C2c) & 2,0 & Luôn có: tương đương
+và/hoặc suy luận \\
+II. Phép đếm + hệ thức đệ qui & 2,5 + 2,0 & 2,0 + 2,0 & Luôn có: đếm tập
+con; giải hệ thức \textbf{thuần nhất}; lập hệ thức \\
+III. Quan hệ (thứ tự) & 2,5 & 2,0 & Luôn có: chứng minh thứ tự +
+min/max/inf/sup \\
+IV. Đại số Bool & 1,0 & 2,0 & Chứng minh tiên đề \textbf{hoặc}
+Karnaugh \\
+V. Đồ thị & \textbf{0} & \textbf{0} & Không xuất hiện ở cả 2 đề \\
+\end{longtable}
+
+\hypertarget{kux1ebft-luux1eadn-ux1b0u-tiuxean-uxf4n-tux1eadp-inferred-chux1ec9-dux1ef1a-truxean-2-ux111ux1ec1}{%
+\section{Kết luận ưu tiên ôn tập {[}INFERRED --- chỉ dựa trên 2
+đề{]}}\label{kux1ebft-luux1eadn-ux1b0u-tiuxean-uxf4n-tux1eadp-inferred-chux1ec9-dux1ef1a-truxean-2-ux111ux1ec1}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Gần như chắc chắn:}
+  \protect\hyperlink{LOG-03}{LOG-03}/\protect\hyperlink{LOG-04}{LOG-04},
+  \protect\hyperlink{CNT-04}{CNT-04} (tập con có điều kiện phần tử bé
+  nhất), \protect\hyperlink{REC-01}{REC-01} +
+  \protect\hyperlink{REC-02}{REC-02}, \protect\hyperlink{POS-01}{POS-01}
+  + \protect\hyperlink{POS-04}{POS-04}.
+\item
+  \textbf{Rất có thể:} \protect\hyperlink{BOO-03}{BOO-03} Karnaugh hoặc
+  \protect\hyperlink{BOO-05}{BOO-05} chứng minh từ tiên đề;
+  \protect\hyperlink{SET-02}{SET-02} /
+  \protect\hyperlink{IND-01}{IND-01} (chứng minh \(2^n\)).
+\item
+  \textbf{Chưa thấy trong đề:} đồ thị (GRA-\emph{), quan hệ tương đương
+  (REL-03), ánh xạ (FUN-}), lượng từ (QNT-*), Dirichlet, bù trừ, tổ hợp
+  lặp, hệ thức \textbf{không thuần nhất} (REC-03/04). Vẫn nên ôn vì chỉ
+  có 2 đề, và S6 thuộc mã học phần cũ (841102) khác S7 (841403).
+\end{enumerate}
+
+\hypertarget{dux1ea1ng-mux1edbi-phuxe1t-hiux1ec7n-nhux1edd-ux111ux1ec1-thi}{%
+\section{Dạng mới phát hiện nhờ đề
+thi}\label{dux1ea1ng-mux1edbi-phuxe1t-hiux1ec7n-nhux1edd-ux111ux1ec1-thi}}
+
+\begin{itemize}
+\tightlist
+\item
+  \protect\hyperlink{BOO-05}{BOO-05} --- chứng minh trong đại số Bool
+  tổng quát (slide không có ví dụ) → thêm
+  \protect\hyperlink{F-BOO-06}{F-BOO-06},
+  \protect\hyperlink{M-28}{M-28}, \protect\hyperlink{T-32}{T-32}.
+\item
+  min/max \textbf{và} inf/sup trong cùng câu → thêm
+  \protect\hyperlink{T-33}{T-33}.
+\item
+  ``Tập con \(k\) phần tử có phần tử bé nhất là \(m\)'' → công thức
+  \(C_{N-m}^{k-1}\) (ghi trong \protect\hyperlink{CNT-04}{CNT-04}).
+\end{itemize}
 
 \hypertarget{chapter-map}{%
 \chapter{Bản đồ theo chương (Chapter Map)}\label{chapter-map}}
@@ -627,6 +844,9 @@ và mạch & \protect\hyperlink{BOO-01}{BOO-01},
 \protect\hyperlink{GRA-07}{GRA-07} &
 \protect\hyperlink{GRA-07-E01}{GRA-07-E01},
 \protect\hyperlink{GRA-07-E02}{GRA-07-E02} & \pageref{M-27} \\
+\protect\hyperlink{M-28}{M-28} & Chứng minh trong đại số Bool tổng quát
+& \protect\hyperlink{BOO-05}{BOO-05} &
+\protect\hyperlink{BOO-05-E01}{BOO-05-E01} & \pageref{M-28} \\
 \end{longtable}
 
 \hypertarget{taxonomy}{%
@@ -708,8 +928,9 @@ sai}\label{LOG-02}}
   đối chiếu).
 \item
   \textbf{Ví dụ:} \protect\hyperlink{LOG-03-E01}{LOG-03-E01},
-  \protect\hyperlink{LOG-03-E02}{LOG-03-E02}. \textbf{Nguồn:}
-  S1-p23--30.
+  \protect\hyperlink{LOG-03-E02}{LOG-03-E02},
+  \protect\hyperlink{LOG-03-E03}{LOG-03-E03} (đề S6). \textbf{Nguồn:}
+  S1-p23--30; đề thi S6.
 \end{itemize}
 
 \hypertarget{LOG-04}{%
@@ -734,8 +955,10 @@ chứng)}\label{LOG-04}}
 \item
   \textbf{Ví dụ:} \protect\hyperlink{LOG-04-E01}{LOG-04-E01},
   \protect\hyperlink{LOG-04-E02}{LOG-04-E02},
-  \protect\hyperlink{LOG-04-E03}{LOG-04-E03}. \textbf{Nguồn:}
-  S1-p31--54.
+  \protect\hyperlink{LOG-04-E03}{LOG-04-E03},
+  \protect\hyperlink{LOG-04-E04}{LOG-04-E04} (đề S6),
+  \protect\hyperlink{LOG-04-E05}{LOG-04-E05} (đề S7). \textbf{Nguồn:}
+  S1-p31--54; đề thi S6, S7.
 \end{itemize}
 
 \hypertarget{LOG-05}{%
@@ -840,8 +1063,9 @@ lượng}\label{SET-02}}
   \(A\times B\neq B\times A\).
 \item
   \textbf{Kiến thức:} \protect\hyperlink{F-SET-02}{F-SET-02}. \textbf{Ví
-  dụ:} \protect\hyperlink{SET-02-E01}{SET-02-E01}. \textbf{Nguồn:}
-  S1-p80--82.
+  dụ:} \protect\hyperlink{SET-02-E01}{SET-02-E01},
+  \protect\hyperlink{SET-02-E02}{SET-02-E02} (đề S6: chứng minh
+  \(2^n\)). \textbf{Nguồn:} S1-p80--82; đề thi S6.
 \end{itemize}
 
 \hypertarget{FUN-01}{%
@@ -1003,8 +1227,14 @@ hợp)}\label{CNT-01}}
   không? (cây quyết định \protect\hyperlink{M-14}{M-14}).
 \item
   \textbf{Kiến thức:} \protect\hyperlink{F-CNT-04}{F-CNT-04}. \textbf{Ví
-  dụ:} \protect\hyperlink{CNT-04-E01}{CNT-04-E01}. \textbf{Nguồn:}
-  S2-p11--16.
+  dụ:} \protect\hyperlink{CNT-04-E01}{CNT-04-E01},
+  \protect\hyperlink{CNT-04-E02}{CNT-04-E02} (đề S6),
+  \protect\hyperlink{CNT-04-E03}{CNT-04-E03} (đề S7). \textbf{Nguồn:}
+  S2-p11--16; đề thi S6, S7.
+\item
+  \textbf{Dạng đã ra thi:} ``bao nhiêu tập con \(k\) phần tử có phần tử
+  bé nhất là \(m\)'' ⇒ \(C_{N-m}^{k-1}\) (chọn \(k-1\) phần tử từ các số
+  lớn hơn \(m\)).
 \end{itemize}
 
 \hypertarget{CNT-05}{%
@@ -1064,8 +1294,10 @@ chia vật giống nhau}\label{CNT-06}}
 \item
   \textbf{Ví dụ:} \protect\hyperlink{REC-01-E01}{REC-01-E01},
   \protect\hyperlink{REC-01-E02}{REC-01-E02},
-  \protect\hyperlink{REC-01-E03}{REC-01-E03}. \textbf{Nguồn:}
-  S2-p27--39.
+  \protect\hyperlink{REC-01-E03}{REC-01-E03},
+  \protect\hyperlink{REC-01-E04}{REC-01-E04} (đề S6),
+  \protect\hyperlink{REC-01-E05}{REC-01-E05} (đề S7). \textbf{Nguồn:}
+  S2-p27--39; đề thi S6, S7.
 \end{itemize}
 
 \hypertarget{REC-02}{%
@@ -1087,8 +1319,10 @@ chia vật giống nhau}\label{CNT-06}}
 \item
   \textbf{Ví dụ:} \protect\hyperlink{REC-02-E01}{REC-02-E01},
   \protect\hyperlink{REC-02-E02}{REC-02-E02},
-  \protect\hyperlink{REC-02-E03}{REC-02-E03}. \textbf{Nguồn:}
-  S2-p41--46.
+  \protect\hyperlink{REC-02-E03}{REC-02-E03},
+  \protect\hyperlink{REC-02-E04}{REC-02-E04} (đề S6),
+  \protect\hyperlink{REC-02-E05}{REC-02-E05} (đề S7). \textbf{Nguồn:}
+  S2-p41--46; đề thi S6, S7.
 \end{itemize}
 
 \hypertarget{REC-03}{%
@@ -1213,8 +1447,9 @@ phần}\label{POS-01}}
   \textbf{Kiến thức:} \protect\hyperlink{F-POS-01}{F-POS-01}.
   \textbf{Phương pháp:} \protect\hyperlink{M-18}{M-18}.
 \item
-  \textbf{Ví dụ:} \protect\hyperlink{POS-01-E01}{POS-01-E01}.
-  \textbf{Nguồn:} S3-p28--35.
+  \textbf{Ví dụ:} \protect\hyperlink{POS-01-E01}{POS-01-E01},
+  \protect\hyperlink{POS-01-E02}{POS-01-E02} (đề S6, S7).
+  \textbf{Nguồn:} S3-p28--35; đề thi S6, S7.
 \end{itemize}
 
 \hypertarget{POS-02}{%
@@ -1270,8 +1505,10 @@ nhất}\label{POS-03}}
   \textbf{Kiến thức:} \protect\hyperlink{F-POS-03}{F-POS-03}.
   \textbf{Phương pháp:} \protect\hyperlink{M-20}{M-20}.
 \item
-  \textbf{Ví dụ:} \protect\hyperlink{POS-04-E01}{POS-04-E01}.
-  \textbf{Nguồn:} S3-p50--53.
+  \textbf{Ví dụ:} \protect\hyperlink{POS-04-E01}{POS-04-E01},
+  \protect\hyperlink{POS-04-E02}{POS-04-E02} (đề S6),
+  \protect\hyperlink{POS-04-E03}{POS-04-E03} (đề S7). \textbf{Nguồn:}
+  S3-p50--53; đề thi S6, S7.
 \end{itemize}
 
 \hypertarget{POS-05}{%
@@ -1352,8 +1589,36 @@ Karnaugh}\label{BOO-03}}
   \protect\hyperlink{M-22}{M-22}.
 \item
   \textbf{Ví dụ:} \protect\hyperlink{BOO-03-E01}{BOO-03-E01} \ldots{}
-  \protect\hyperlink{BOO-03-E05}{BOO-03-E05}. \textbf{Nguồn:}
-  S4-p33--65.
+  \protect\hyperlink{BOO-03-E05}{BOO-03-E05},
+  \protect\hyperlink{BOO-03-E06}{BOO-03-E06} (đề S7). \textbf{Nguồn:}
+  S4-p33--65; đề thi S7.
+\end{itemize}
+
+\hypertarget{BOO-05}{%
+\subsection{BOO-05 · Chứng minh tính chất trong đại số Bool từ tiên
+đề}\label{BOO-05}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Từ khóa:} ``Giả sử \ldots{} là một đại số Bool, chứng minh
+  rằng\ldots{}'', ``nếu \(x\vee y=0\) thì\ldots{}'', ``chứng minh luật
+  hấp thụ / De Morgan trong đại số Bool''.
+\item
+  \textbf{Dấu hiệu:} đại số Bool \textbf{tổng quát} \((A,\wedge,\vee)\),
+  không cho bảng giá trị.
+\item
+  \textbf{Kiểm tra trước:} chỉ được dùng 5 tiên đề (S4-p6--7) và các
+  luật đã tự chứng minh; bảng chân trị trên \(\{0,1\}\) \textbf{không}
+  đủ.
+\item
+  \textbf{Kiến thức:} \protect\hyperlink{F-BOO-01}{F-BOO-01},
+  \protect\hyperlink{F-BOO-06}{F-BOO-06}. \textbf{Phương pháp:}
+  \protect\hyperlink{M-28}{M-28}.
+\item
+  \textbf{Ví dụ:} \protect\hyperlink{BOO-05-E01}{BOO-05-E01} (đề S6).
+  \textbf{Nguồn:} S4-p5--9 (tiên đề); đề thi S6. \emph{Dạng này có trong
+  đề thi nhưng slide không có ví dụ.}
 \end{itemize}
 
 \hypertarget{BOO-04}{%
@@ -2376,6 +2641,54 @@ tiểu}\label{F-BOO-04}}
   \emph{Nguồn:} S4-p20--21, p27, p33. \emph{Trạng thái:} SV.
 \end{itemize}
 
+\hypertarget{F-BOO-06}{%
+\subsection{F-BOO-06 · Các luật suy ra từ tiên đề đại số
+Bool}\label{F-BOO-06}}
+
+Mỗi luật dưới đây chứng minh được từ 5 tiên đề
+(\protect\hyperlink{F-BOO-01}{F-BOO-01}); khi đề yêu cầu ``chứng minh
+trong đại số Bool'' phải chứng minh lại luật nào được dùng.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Luật
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phát biểu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Chứng minh gọn
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lũy đẳng & \(x\vee x=x\), \(x\wedge x=x\) &
+\(x\vee x=(x\vee x)\wedge1=(x\vee x)\wedge(x\vee\bar x)=x\vee(x\wedge\bar x)=x\vee0=x\) \\
+Thống trị & \(x\wedge0=0\), \(x\vee1=1\) &
+\(x\wedge0=(x\wedge0)\vee(x\wedge\bar x)=x\wedge(0\vee\bar x)=x\wedge\bar x=0\) \\
+Hấp thụ & \(x\wedge(x\vee y)=x\), \(x\vee(x\wedge y)=x\) &
+\(x\wedge(x\vee y)=(x\vee0)\wedge(x\vee y)=x\vee(0\wedge y)=x\) \\
+Bù duy nhất & \(x\vee y=1\) và \(x\wedge y=0\) ⇒ \(y=\bar x\) &
+\(y=y\wedge(x\vee\bar x)=(y\wedge x)\vee(y\wedge\bar x)=0\vee(y\wedge\bar x)=(x\wedge\bar x)\vee(y\wedge\bar x)=(x\vee y)\wedge\bar x=\bar x\) \\
+Bù kép & \(\bar{\bar x}=x\) & \(x\) là bù của \(\bar x\) + bù duy
+nhất \\
+De Morgan & \(\overline{x\vee y}=\bar x\wedge\bar y\) & kiểm
+\((x\vee y)\vee(\bar x\wedge\bar y)=1\) và
+\((x\vee y)\wedge(\bar x\wedge\bar y)=0\), rồi dùng bù duy nhất \\
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Ví dụ:} \protect\hyperlink{BOO-05-E01}{BOO-05-E01}.
+  \emph{Nguồn:} tiên đề S4-p6--7; các chứng minh là bổ sung của toolkit
+  \textbf{{[}CROSS-CHECKED{]}} (kiểm trên \(\{0,1\}\) và
+  \(P(\{1,2,3\})\)). \emph{Trạng thái:} CC.
+\end{itemize}
+
 \hypertarget{F-BOO-05}{%
 \subsection{F-BOO-05 · Cổng logic}\label{F-BOO-05}}
 
@@ -3124,10 +3437,43 @@ mạch}\label{M-23}}
   \protect\hyperlink{T-28}{T-28}. \emph{Nguồn:} S5-p73--86.
 \end{itemize}
 
+\hypertarget{M-28}{%
+\subsection{M-28 · Chứng minh trong đại số Bool tổng quát}\label{M-28}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Mục đích:} chứng minh một tính chất đúng trong \textbf{mọi}
+  đại số Bool \((A,\wedge,\vee)\).
+\item
+  \textbf{Dấu hiệu:} ``Giả sử \(\mathcal A\) là một đại số Bool, chứng
+  minh\ldots{}''.
+\item
+  \textbf{Điều kiện:} chỉ dùng 5 tiên đề (giao hoán, kết hợp, phân phối,
+  trung hòa, bù) và bổ đề tự chứng minh.
+\item
+  \textbf{Quy trình:} (1) viết giả thiết dưới dạng đẳng thức; (2) xác
+  định luật cần dùng (thống trị, hấp thụ, bù duy nhất\ldots) và chứng
+  minh chúng thành \textbf{bổ đề}
+  (\protect\hyperlink{F-BOO-06}{F-BOO-06}); (3) mẹo hay dùng: nhân/cộng
+  với phần tử trung hòa (\(x=x\vee0=x\wedge1\)), thay
+  \(0=x\wedge\bar x\), \(1=x\vee\bar x\), rồi phân phối; (4) ghi tên
+  tiên đề ở mỗi dấu ``=''.
+\item
+  \textbf{Trình bày:} Bổ đề → Chứng minh chính; mỗi bước một tiên đề.
+\item
+  \textbf{Không nên dùng:} bảng chân trị trên \(\{0,1\}\) (chỉ chứng
+  minh cho một đại số cụ thể).
+\item
+  \textbf{Ví dụ:} \protect\hyperlink{BOO-05-E01}{BOO-05-E01}.
+  \textbf{Lỗi:} \protect\hyperlink{T-32}{T-32}. \emph{Nguồn:} S4-p5--7;
+  đề thi S6.
+\end{itemize}
+
 \hypertarget{catalog}{%
 \chapter{Danh mục ví dụ (Example Catalog)}\label{catalog}}
 
-Tổng số: \textbf{83 ví dụ}; trong đó 17 ví dụ \textbf{{[}AI-GENERATED
+Tổng số: \textbf{98 ví dụ}; trong đó 17 ví dụ \textbf{{[}AI-GENERATED
 PRACTICE{]}}, còn lại đề lấy từ slide. Cột ``Trang'' là số trang trong
 bản PDF.
 
@@ -3364,6 +3710,50 @@ nhất từ \(a\) đến \(z\) & D2 · V1 · Đề {[}SV{]} S5-p71 &
 mạch âm & D3 · V4 · Đề {[}SV{]} S5-p75 & \pageref{GRA-07-E01} \\
 \protect\hyperlink{GRA-07-E02}{GRA-07-E02} & Ford--Bellman hội tụ & D2 ·
 V0 · Đề {[}SV{]} S5-p84 & \pageref{GRA-07-E02} \\
+\protect\hyperlink{LOG-03-E03}{LOG-03-E03} & Đề S6 Câu 1a --- Chứng minh
+tương đương có luật hấp thụ & D2 · V0 · Đề {[}SV{]} S6-C1a (1,0 đ) &
+\pageref{LOG-03-E03} \\
+\protect\hyperlink{LOG-04-E04}{LOG-04-E04} & Đề S6 Câu 1b --- Chứng minh
+hằng đúng bằng quy tắc suy diễn & D2 · V2 · Đề {[}SV{]} S6-C1b (1,0 đ) &
+\pageref{LOG-04-E04} \\
+\protect\hyperlink{LOG-04-E05}{LOG-04-E05} & Đề S7 Câu 1 --- Mô hình hóa
+và chứng minh suy luận lời văn & D2 · V2 · Đề {[}SV{]} S7-C1 (2,0 đ) &
+\pageref{LOG-04-E05} \\
+\protect\hyperlink{CNT-04-E02}{CNT-04-E02} & Đề S6 Câu 2a, 2b --- Tập
+con 6 phần tử; tập con có phần tử bé nhất cho trước & D2 · V0 · Đề
+{[}SV{]} S6-C2a,b (1,5 đ) & \pageref{CNT-04-E02} \\
+\protect\hyperlink{CNT-04-E03}{CNT-04-E03} & Đề S7 Câu 2 --- Tập con 4
+phần tử, phần tử bé nhất là 3 & D1 · V1 · Đề {[}SV{]} S7-C2 (2,0 đ) &
+\pageref{CNT-04-E03} \\
+\protect\hyperlink{SET-02-E02}{SET-02-E02} & Đề S6 Câu 2c --- Chứng minh
+tập \(n\) phần tử có \(2^n\) tập con & D2 · V3 · Đề {[}SV{]} S6-C2c (1,0
+đ) & \pageref{SET-02-E02} \\
+\protect\hyperlink{REC-02-E04}{REC-02-E04} & Đề S6 Câu 3a --- Hệ thức
+\(a_n=a_{n-2}/4\) & D2 · V4 · Đề {[}SV{]} S6-C3a (1,0 đ) &
+\pageref{REC-02-E04} \\
+\protect\hyperlink{REC-02-E05}{REC-02-E05} & Đề S7 Câu 3a --- Cấp 1 cơ
+bản & D1 · V1 · Đề {[}SV{]} S7-C3a (1,0 đ) & \pageref{REC-02-E05} \\
+\protect\hyperlink{REC-01-E04}{REC-01-E04} & Đề S6 Câu 3b --- Xâu nhị
+phân chứa hai số 0 liên tiếp & D3 · V3 · Đề {[}SV{]} S6-C3b (1,0 đ) &
+\pageref{REC-01-E04} \\
+\protect\hyperlink{REC-01-E05}{REC-01-E05} & Đề S7 Câu 3b --- Số tập con
+của tập \(n\) phần tử bằng hệ thức & D1 · V2 · Đề {[}SV{]} S7-C3b (1,0
+đ) & \pageref{REC-01-E05} \\
+\protect\hyperlink{POS-01-E02}{POS-01-E02} & Đề S6 Câu 4a, S7 Câu 4a ---
+Chứng minh quan hệ thứ tự & D1 · V0 · Đề {[}SV{]} S6-C4a, S7-C4a (2 ×
+1,0 đ) & \pageref{POS-01-E02} \\
+\protect\hyperlink{POS-04-E02}{POS-04-E02} & Đề S6 Câu 4b --- min, max,
+inf, sup trong \((\mathbb Z^+,\mid)\) & D2 · V4 · Đề {[}SV{]} S6-C4b
+(1,5 đ) & \pageref{POS-04-E02} \\
+\protect\hyperlink{POS-04-E03}{POS-04-E03} & Đề S7 Câu 4b --- Phần tử
+nhỏ nhất, lớn nhất, inf, sup trong \((\wp(X),\subseteq)\) & D2 · V1 · Đề
+{[}SV{]} S7-C4b (1,0 đ) & \pageref{POS-04-E03} \\
+\protect\hyperlink{BOO-05-E01}{BOO-05-E01} & Đề S6 Câu 5 --- Chứng minh
+trong đại số Bool từ tiên đề & D3 · V0 · Đề {[}SV{]} S6-C5 (1,0 đ) &
+\pageref{BOO-05-E01} \\
+\protect\hyperlink{BOO-03-E06}{BOO-03-E06} & Đề S7 Câu 5 --- Karnaugh,
+hai công thức tối tiểu & D2 · V0 · Đề {[}SV{]} S7-C5 (2,0 đ) &
+\pageref{BOO-03-E06} \\
 \end{longtable}
 
 \hypertarget{ex-ch1}{%
@@ -7328,6 +7718,743 @@ k & 1 & 2 & 3 & 4 & 5 & 6 \\
   \textbf{Liên kết.} \protect\hyperlink{F-GRA-06}{F-GRA-06}.
 \end{itemize}
 
+\hypertarget{ex-exams}{%
+\chapter{Lời giải đề thi cũ (S6, S7)}\label{ex-exams}}
+
+\begin{quote}
+\textbf{S6} = Đề số 01, \emph{Toán rời rạc} (mã HP 841102), HK I
+2017--2018, ĐH Sài Gòn. \textbf{S7} = Đề số 2, \emph{Cấu trúc rời rạc}
+(mã HP 841403), HK I 2023--2024, ĐH Sài Gòn. Cả hai đề ghi
+\textbf{``Sinh viên không được sử dụng tài liệu''} (xem CON-07). Đề được
+chép lại từ ảnh chụp; mọi đáp số đã kiểm bằng
+\texttt{10\_Verification/verify\_exams.py} \textbf{{[}CC{]}}. Mã ví dụ
+gắn vào dạng bài tương ứng.
+\end{quote}
+
+\hypertarget{LOG-03-E03}{%
+\subsection{LOG-03-E03 · Đề S6 Câu 1a --- Chứng minh tương đương có luật
+hấp thụ}\label{LOG-03-E03}}
+
+\textbf{D2 · V0 · Đề {[}SV{]} S6-C1a (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\item
+  \textbf{Đề.} Chứng minh
+  \(\neg(p\vee q)\vee\big((\neg p\wedge q)\vee\neg q\big)\Leftrightarrow\neg(q\wedge p)\).
+\item
+  \textbf{Nhận diện.} ``chứng minh tương đương logic'' →
+  \protect\hyperlink{LOG-03}{LOG-03}.
+\item
+  \textbf{Kiến thức.} Phân phối, phần tử bù, trung hòa, De Morgan, hấp
+  thụ, giao hoán (\protect\hyperlink{F-LOG-03}{F-LOG-03}).
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-02}{M-02}: rút gọn ngoặc
+  trong trước, rồi hấp thụ.
+\item
+  \textbf{Lời giải.} \[
+  \begin{aligned}
+  (\neg p\wedge q)\vee\neg q&\Leftrightarrow(\neg p\vee\neg q)\wedge(q\vee\neg q) &&\text{(phân phối)}\\
+  &\Leftrightarrow(\neg p\vee\neg q)\wedge1\Leftrightarrow\neg p\vee\neg q &&\text{(phần tử bù, trung hòa)}\\
+  \text{VT}&\Leftrightarrow(\neg p\wedge\neg q)\vee\neg p\vee\neg q &&\text{(De Morgan)}\\
+  &\Leftrightarrow\big[\neg p\vee(\neg p\wedge\neg q)\big]\vee\neg q\Leftrightarrow\neg p\vee\neg q &&\text{(giao hoán, kết hợp, hấp thụ)}\\
+  &\Leftrightarrow\neg(p\wedge q)\Leftrightarrow\neg(q\wedge p) &&\text{(De Morgan, giao hoán)}
+  \end{aligned}
+  \]
+\item
+  \textbf{Kết luận.} Hai vế tương đương logic.
+\item
+  \textbf{Kiểm tra.} Bảng 4 dòng: hai vế cùng bằng 0 duy nhất tại
+  \(p=q=1\) {[}CC{]}.
+\item
+  \textbf{Biến thể (V1).}
+  \(\neg(p\wedge q)\wedge\big((\neg p\vee q)\wedge\neg q\big)\Leftrightarrow\neg(p\vee q)\)
+  (đối ngẫu: đổi \(\wedge\leftrightarrow\vee\)).
+\item
+  \textbf{Lỗi thường gặp.} Phân phối \((\neg p\wedge q)\vee\neg q\)
+  thành \((\neg p\vee\neg q)\wedge q\) ---
+  \protect\hyperlink{T-02}{T-02}.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{LOG-03-E01}{LOG-03-E01}.
+\end{itemize}
+
+\hypertarget{LOG-04-E04}{%
+\subsection{LOG-04-E04 · Đề S6 Câu 1b --- Chứng minh hằng đúng bằng quy
+tắc suy diễn}\label{LOG-04-E04}}
+
+\textbf{D2 · V2 · Đề {[}SV{]} S6-C1b (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Áp dụng các quy tắc suy luận chứng minh mệnh đề
+  \(\big[q\wedge(t\to p)\wedge((p\wedge q)\to s)\big]\to(t\to s)\) (hằng
+  đúng).
+\item
+  \textbf{Nhận diện.} Dạng \((p_1\wedge p_2\wedge p_3)\to h\) = suy luận
+  ``tiền đề \(q\), \(t\to p\), \((p\wedge q)\to s\); kết luận
+  \(t\to s\)'' → \protect\hyperlink{LOG-04}{LOG-04}.
+\item
+  \textbf{Kiến thức.} \protect\hyperlink{F-LOG-04}{F-LOG-04} (Modus
+  Ponens, nối liền, mâu thuẫn).
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-04}{M-04} (kết luận dạng
+  kéo theo).
+\item
+  \textbf{Lời giải.}
+\end{itemize}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Bước
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mệnh đề
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lý do
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & \(\neg(t\to s)\Leftrightarrow t\wedge\neg s\) & giả thiết phản
+chứng \\
+2 & \(t\), \(\neg s\) & 1: quy tắc đơn giản \\
+3 & \(t\to p\) & tiền đề \\
+4 & \(p\) & 2, 3: Modus Ponens \\
+5 & \(q\) & tiền đề \\
+6 & \(p\wedge q\) & 4, 5: nối liền \\
+7 & \((p\wedge q)\to s\) & tiền đề \\
+8 & \(s\) & 6, 7: Modus Ponens \\
+9 & \(s\wedge\neg s\Leftrightarrow0\) & 2, 8: mâu thuẫn \\
+\end{longtable}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kết luận.} Suy luận đúng, tức mệnh đề đã cho là hằng đúng.
+\item
+  \textbf{Kiểm tra.} Vét cạn 16 bộ \((p,q,s,t)\): biểu thức luôn bằng 1
+  {[}CC{]}.
+\item
+  \textbf{Biến thể (V1).} Bỏ tiền đề \(q\): không còn hằng đúng (phản ví
+  dụ \(t=p=1\), \(q=0\), \(s=0\)).
+\item
+  \textbf{Lỗi thường gặp.} Lập bảng chân trị thay vì dùng quy tắc suy
+  luận như đề yêu cầu (mất điểm phương pháp).
+\item
+  \textbf{Liên kết.} \protect\hyperlink{LOG-04-E03}{LOG-04-E03}.
+\end{itemize}
+
+\hypertarget{LOG-04-E05}{%
+\subsection{LOG-04-E05 · Đề S7 Câu 1 --- Mô hình hóa và chứng minh suy
+luận lời văn}\label{LOG-04-E05}}
+
+\textbf{D2 · V2 · Đề {[}SV{]} S7-C1 (2,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} ``Nếu An được lên chức và làm việc nhiều thì An sẽ được
+  tăng lương. Nếu được tăng lương thì An sẽ mua xe mới. An không mua xe
+  mới. Vì vậy, An không được lên chức hoặc An không làm việc nhiều.''
+  (a) Mô hình hóa bằng logic mệnh đề. (b) Chứng minh kết luận.
+\item
+  \textbf{Nhận diện.} Lời văn ``nếu\ldots{} thì\ldots, vì vậy\ldots{}''
+  và đề \textbf{khẳng định} suy luận đúng →
+  \protect\hyperlink{LOG-04}{LOG-04} (nếu đề hỏi ``có đúng không'' →
+  \protect\hyperlink{LOG-05}{LOG-05}).
+\item
+  \textbf{Kiến thức.} \protect\hyperlink{F-LOG-04}{F-LOG-04} (Modus
+  Tollens), De Morgan (\protect\hyperlink{F-LOG-03}{F-LOG-03}).
+\item
+  \textbf{Phương pháp.} Đặt biến → \protect\hyperlink{M-03}{M-03}.
+\item
+  \textbf{Lời giải.} (a) \(p\): An được lên chức; \(q\): An làm việc
+  nhiều; \(r\): An được tăng lương; \(s\): An mua xe mới. Suy luận:
+  \((p\wedge q)\to r\), \(\ r\to s\),
+  \(\ \neg s\ \ \therefore\ \neg p\vee\neg q\).
+
+  \begin{enumerate}
+  \def\labelenumi{(\alph{enumi})}
+  \setcounter{enumi}{1}
+  \item
+    \begin{enumerate}
+    \def\labelenumii{(\arabic{enumii})}
+    \tightlist
+    \item
+      \(r\to s\), \(\neg s\) ⇒ \(\neg r\) (quy tắc phủ định). (2)
+      \((p\wedge q)\to r\), \(\neg r\) ⇒ \(\neg(p\wedge q)\) (quy tắc
+      phủ định). (3) \(\neg(p\wedge q)\Leftrightarrow\neg p\vee\neg q\)
+      (De Morgan).
+    \end{enumerate}
+  \end{enumerate}
+\item
+  \textbf{Kết luận.} Suy luận đúng.
+\item
+  \textbf{Kiểm tra.} Vét cạn 16 bộ {[}CC{]}.
+\item
+  \textbf{Biến thể (V4).} Đổi kết luận thành ``An không được lên chức''
+  (\(\neg p\)): \textbf{sai} --- phản ví dụ \(p=1\), \(q=0\), \(r=0\),
+  \(s=0\).
+\item
+  \textbf{Lỗi thường gặp.} Viết kết luận là \(\neg p\wedge\neg q\) (đề
+  nói ``hoặc''); đặt biến cho câu phủ định.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{LOG-05-E01}{LOG-05-E01}.
+\end{itemize}
+
+\hypertarget{CNT-04-E02}{%
+\subsection{CNT-04-E02 · Đề S6 Câu 2a, 2b --- Tập con 6 phần tử; tập con
+có phần tử bé nhất cho trước}\label{CNT-04-E02}}
+
+\textbf{D2 · V0 · Đề {[}SV{]} S6-C2a,b (1,5 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} \(E=\{1,2,\dots,12\}\). Có bao nhiêu tập con
+  \(A\subseteq E\) thỏa (a) \(|A|=6\); (b) \(|A|=6\) và phần tử bé nhất
+  của \(A\) là 4?
+\item
+  \textbf{Nhận diện.} ``tập hợp con'' = chọn không thứ tự, không lặp →
+  \protect\hyperlink{CNT-04}{CNT-04}.
+\item
+  \textbf{Kiến thức.} \(C_n^k\)
+  (\protect\hyperlink{F-CNT-04}{F-CNT-04}).
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-14}{M-14}; với (b):
+  \textbf{cố định} phần tử bé nhất rồi chọn phần còn lại từ các số
+  \textbf{lớn hơn} nó.
+\item
+  \textbf{Lời giải.} (a) \(C_{12}^6=924\). (b) \(4\in A\); 5 phần tử còn
+  lại phải thuộc \(\{5,6,\dots,12\}\) (8 số) ⇒ \(C_8^5=56\).
+\item
+  \textbf{Kết luận.} (a) 924; (b) 56.
+\item
+  \textbf{Kiểm tra.} Liệt kê bằng máy cả \(C_{12}^6\) tập con, đếm tập
+  có \(\min=4\): 56 {[}CC{]}.
+\item
+  \textbf{Biến thể (V2).} ``Phần tử \textbf{lớn nhất} là 9'': chọn 5
+  phần tử từ \(\{1,\dots,8\}\) ⇒ \(C_8^5=56\); ``phần tử bé nhất
+  \textbf{ít nhất} là 4'': chọn 6 từ \(\{4,\dots,12\}\) ⇒ \(C_9^6=84\).
+\item
+  \textbf{Lỗi thường gặp.} Chọn 5 phần tử từ 11 số còn lại
+  (\(C_{11}^5\)) --- quên điều kiện ``bé nhất'' ---
+  \protect\hyperlink{T-11}{T-11}.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{CNT-04-E03}{CNT-04-E03}.
+\end{itemize}
+
+\hypertarget{CNT-04-E03}{%
+\subsection{CNT-04-E03 · Đề S7 Câu 2 --- Tập con 4 phần tử, phần tử bé
+nhất là 3}\label{CNT-04-E03}}
+
+\textbf{D1 · V1 · Đề {[}SV{]} S7-C2 (2,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} \(X=\{1,2,\dots,10\}\). (a) Có bao nhiêu tập con 4 phần
+  tử? (b) Bao nhiêu tập con 4 phần tử có phần tử bé nhất là 3?
+\item
+  \textbf{Nhận diện / Kiến thức / Phương pháp.}
+  \protect\hyperlink{CNT-04}{CNT-04},
+  \protect\hyperlink{F-CNT-04}{F-CNT-04},
+  \protect\hyperlink{M-14}{M-14}.
+\item
+  \textbf{Lời giải.} (a) \(C_{10}^4=210\). (b) \(3\in A\), 3 phần tử còn
+  lại thuộc \(\{4,\dots,10\}\) (7 số) ⇒ \(C_7^3=35\).
+\item
+  \textbf{Kết luận.} (a) 210; (b) 35.
+\item
+  \textbf{Kiểm tra.} Đếm vét cạn {[}CC{]}. Tổng theo phần tử bé nhất
+  \(m\): \(\sum_{m=1}^{7}C_{10-m}^{3}=84+56+35+20+10+4+1=210\) ✓.
+\item
+  \textbf{Biến thể (V1).} Phần tử bé nhất \textbf{lớn hơn} 3: chọn 4 từ
+  \(\{4,\dots,10\}\) ⇒ \(C_7^4=35\).
+\item
+  \textbf{Lỗi thường gặp.} Tính \(C_9^3\) (cho phép chọn cả 1, 2).
+\item
+  \textbf{Liên kết.} \protect\hyperlink{CNT-04-E02}{CNT-04-E02}.
+\end{itemize}
+
+\hypertarget{SET-02-E02}{%
+\subsection{\texorpdfstring{SET-02-E02 · Đề S6 Câu 2c --- Chứng minh tập
+\(n\) phần tử có \(2^n\) tập
+con}{SET-02-E02 · Đề S6 Câu 2c --- Chứng minh tập n phần tử có 2\^{}n tập con}}\label{SET-02-E02}}
+
+\textbf{D2 · V3 · Đề {[}SV{]} S6-C2c (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Cho \(S\) có \(n\) phần tử, chứng minh số tập con của
+  \(S\) là \(2^n\).
+\item
+  \textbf{Nhận diện.} ``chứng minh số tập con là \(2^n\)'' →
+  \protect\hyperlink{SET-02}{SET-02} (kết hợp
+  \protect\hyperlink{IND-01}{IND-01} hoặc
+  \protect\hyperlink{CNT-01}{CNT-01}).
+\item
+  \textbf{Kiến thức.} \protect\hyperlink{F-SET-02}{F-SET-02},
+  \protect\hyperlink{F-IND-01}{F-IND-01},
+  \protect\hyperlink{F-CNT-01}{F-CNT-01}.
+\item
+  \textbf{Phương pháp.} Cách 1 quy nạp (\protect\hyperlink{M-10}{M-10});
+  cách 2 nguyên lý nhân.
+\item
+  \textbf{Lời giải.} \emph{Cách 1 (quy nạp theo \(n\)).} \(P(n)\): ``mọi
+  tập \(n\) phần tử có \(2^n\) tập con''. \(n=0\): \(S=\emptyset\) có
+  đúng 1 tập con (\(\emptyset\)) \(=2^0\) ✓. Giả sử \(P(k)\) đúng; xét
+  \(|S|=k+1\), chọn \(a\in S\), \(S'=S\setminus\{a\}\) (\(|S'|=k\)). Mỗi
+  tập con của \(S\) hoặc \textbf{không chứa} \(a\) (là tập con của
+  \(S'\): \(2^k\) tập) hoặc \textbf{chứa} \(a\) (có dạng \(B\cup\{a\}\),
+  \(B\subseteq S'\): \(2^k\) tập); hai loại rời nhau ⇒
+  \(2^k+2^k=2^{k+1}\). \emph{Cách 2 (nguyên lý nhân).}
+  \(S=\{a_1,\dots,a_n\}\); xây tập con bằng \(n\) bước, bước \(i\) quyết
+  định \(a_i\) thuộc hay không (2 cách) ⇒ \(2^n\); mỗi chuỗi quyết định
+  cho đúng một tập con (song ánh với chuỗi bit độ dài \(n\)).
+\item
+  \textbf{Kết luận.} \(|P(S)|=2^n\).
+\item
+  \textbf{Kiểm tra.} \(\sum_{k=0}^{n}C_n^k=2^n\); vét cạn \(n\le10\)
+  {[}CC{]}.
+\item
+  \textbf{Biến thể (V3).} Số tập con có \textbf{số phần tử chẵn} của tập
+  \(n\ge1\) phần tử là \(2^{n-1}\) (ghép cặp
+  \(B\leftrightarrow B\triangle\{a\}\)).
+\item
+  \textbf{Lỗi thường gặp.} Bước cơ sở bỏ \(\emptyset\); quy nạp nhưng
+  không giải thích vì sao hai loại tập con rời nhau và đủ.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{REC-01-E05}{REC-01-E05} (cùng ý
+  tưởng, dạng hệ thức).
+\end{itemize}
+
+\hypertarget{REC-02-E04}{%
+\subsection{\texorpdfstring{REC-02-E04 · Đề S6 Câu 3a --- Hệ thức
+\(a_n=a_{n-2}/4\)}{REC-02-E04 · Đề S6 Câu 3a --- Hệ thức a\_n=a\_\{n-2\}/4}}\label{REC-02-E04}}
+
+\textbf{D2 · V4 · Đề {[}SV{]} S6-C3a (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Giải \(a_n=\dfrac{a_{n-2}}{4}\), \(n\ge2\), \(a_0=1\),
+  \(a_1=0\).
+\item
+  \textbf{Nhận diện.} Thuần nhất cấp 2, \textbf{khuyết} \(a_{n-1}\) →
+  \protect\hyperlink{REC-02}{REC-02}.
+\item
+  \textbf{Kiến thức.} \protect\hyperlink{F-REC-02}{F-REC-02} (nghiệm
+  thực phân biệt).
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-17}{M-17}: viết lại
+  \(4a_n+0\cdot a_{n-1}-a_{n-2}=0\).
+\item
+  \textbf{Lời giải.} PTĐT
+  \(4\lambda^2-1=0\Rightarrow\lambda=\pm\frac12\) ⇒
+  \(a_n=C_1\left(\frac12\right)^n+C_2\left(-\frac12\right)^n\). \(a_0\):
+  \(C_1+C_2=1\); \(a_1\): \(\frac{C_1-C_2}{2}=0\) ⇒ \(C_1=C_2=\frac12\).
+\item
+  \textbf{Kết luận.}
+  \(a_n=\dfrac12\left[\left(\dfrac12\right)^n+\left(-\dfrac12\right)^n\right]\),
+  tức \(a_n=\dfrac{1}{2^n}\) khi \(n\) chẵn, \(a_n=0\) khi \(n\) lẻ.
+\item
+  \textbf{Kiểm tra.} \(a_2=\frac{a_0}{4}=\frac14\), công thức
+  \(\frac12\cdot\frac24=\frac14\) ✓; \(a_3=0\) ✓; máy kiểm \(n\le11\)
+  {[}CC{]}.
+\item
+  \textbf{Biến thể (V1).} Cùng hệ thức, \(a_0=1\), \(a_1=\frac12\):
+  \(C_1+C_2=1\), \(C_1-C_2=1\) ⇒ \(C_1=1,C_2=0\) ⇒ \(a_n=(1/2)^n\); với
+  \(a_1=1\): \(C_1=\frac32\), \(C_2=-\frac12\).
+\item
+  \textbf{Lỗi thường gặp.} Viết PTĐT là \(\lambda-\frac14=0\) (coi như
+  cấp 1); quên nghiệm âm \(-\frac12\).
+\item
+  \textbf{Liên kết.} \protect\hyperlink{REC-02-E02}{REC-02-E02}.
+\end{itemize}
+
+\hypertarget{REC-02-E05}{%
+\subsection{REC-02-E05 · Đề S7 Câu 3a --- Cấp 1 cơ
+bản}\label{REC-02-E05}}
+
+\textbf{D1 · V1 · Đề {[}SV{]} S7-C3a (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Giải \(a_n=2a_{n-1}\), \(n\ge1\), \(a_0=3\).
+\item
+  \textbf{Nhận diện / Kiến thức / Phương pháp.}
+  \protect\hyperlink{REC-02}{REC-02},
+  \protect\hyperlink{F-REC-01}{F-REC-01},
+  \protect\hyperlink{M-17}{M-17}.
+\item
+  \textbf{Lời giải.} PTĐT \(\lambda-2=0\Rightarrow\lambda=2\) ⇒
+  \(a_n=C2^n\); \(a_0=C=3\).
+\item
+  \textbf{Kết luận.} \(a_n=3\cdot2^n\).
+\item
+  \textbf{Kiểm tra.} \emph{Truy hồi trực tiếp:}
+  \(a_n=2a_{n-1}=2^2a_{n-2}=\dots=2^na_0=3\cdot2^n\) ✓.
+\item
+  \textbf{Biến thể (V3).} \(a_n=2a_{n-1}+1\), \(a_0=3\) ⇒ nghiệm riêng
+  \(-1\), \(a_n=4\cdot2^n-1\).
+\item
+  \textbf{Lỗi thường gặp.} Viết \(a_n=3\cdot2^{n-1}\) (lệch chỉ số khi
+  điều kiện đầu là \(a_0\)).
+\item
+  \textbf{Liên kết.} \protect\hyperlink{REC-01-E02}{REC-01-E02}.
+\end{itemize}
+
+\hypertarget{REC-01-E04}{%
+\subsection{REC-01-E04 · Đề S6 Câu 3b --- Xâu nhị phân chứa hai số 0
+liên tiếp}\label{REC-01-E04}}
+
+\textbf{D3 · V3 · Đề {[}SV{]} S6-C3b (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Tìm hệ thức truy hồi và điều kiện đầu để tính số xâu nhị
+  phân độ dài \(n\) (\(n\) nguyên dương) \textbf{có chứa} hai số 0 liên
+  tiếp.
+\item
+  \textbf{Nhận diện.} ``tìm hệ thức truy hồi\ldots{} xâu nhị phân'' →
+  \protect\hyperlink{REC-01}{REC-01}.
+\item
+  \textbf{Kiến thức.} Nguyên lý cộng
+  (\protect\hyperlink{F-CNT-01}{F-CNT-01}); số xâu độ dài \(m\) là
+  \(2^m\).
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-16}{M-16}: chia theo
+  \textbf{đầu xâu} thành 3 trường hợp rời nhau.
+\item
+  \textbf{Lời giải.} Gọi \(b_n\) là số xâu cần đếm. \(b_1=0\); \(b_2=1\)
+  (00). Với \(n\ge3\): • bắt đầu bằng \textbf{1}: phần còn lại (độ dài
+  \(n-1\)) phải chứa ``00'': \(b_{n-1}\) xâu; • bắt đầu bằng
+  \textbf{01}: phần còn lại (độ dài \(n-2\)) phải chứa ``00'':
+  \(b_{n-2}\) xâu; • bắt đầu bằng \textbf{00}: đã thỏa, \(n-2\) bit còn
+  lại tùy ý: \(2^{n-2}\) xâu.
+\item
+  \textbf{Kết luận.} \(b_n=b_{n-1}+b_{n-2}+2^{n-2}\) (\(n\ge3\)),
+  \(b_1=0\), \(b_2=1\).
+\item
+  \textbf{Kiểm tra.} \(b_3=1+0+2=3\) (000, 001, 100) ✓; \(b_4=3+1+4=8\);
+  vét cạn \(n\le14\) {[}CC{]}. Đối chiếu: \(b_n=2^n-x_n\) với \(x_n\)
+  của \protect\hyperlink{REC-01-E03}{REC-01-E03} (\(2^4-8=8\) ✓).
+\item
+  \textbf{Biến thể (V2).} Xâu \textbf{không} chứa hai số 0 liên tiếp:
+  \protect\hyperlink{REC-01-E03}{REC-01-E03} (\(x_n=x_{n-1}+x_{n-2}\),
+  \(x_1=2\), \(x_2=3\)).
+\item
+  \textbf{Lỗi thường gặp.} Chia theo bit đầu nhưng chỉ có 2 trường hợp
+  (\(b_{n-1}+b_{n-2}\)) --- bỏ trường hợp ``00'' làm thỏa ngay; điều
+  kiện đầu \(b_1=1\).
+\item
+  \textbf{Liên kết.} \protect\hyperlink{REC-01-E03}{REC-01-E03}.
+\end{itemize}
+
+\hypertarget{REC-01-E05}{%
+\subsection{\texorpdfstring{REC-01-E05 · Đề S7 Câu 3b --- Số tập con của
+tập \(n\) phần tử bằng hệ
+thức}{REC-01-E05 · Đề S7 Câu 3b --- Số tập con của tập n phần tử bằng hệ thức}}\label{REC-01-E05}}
+
+\textbf{D1 · V2 · Đề {[}SV{]} S7-C3b (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Tìm hệ thức truy hồi và điều kiện đầu để tính số tập con
+  của một tập hợp \(n\) phần tử.
+\item
+  \textbf{Nhận diện / Kiến thức / Phương pháp.}
+  \protect\hyperlink{REC-01}{REC-01},
+  \protect\hyperlink{F-CNT-01}{F-CNT-01},
+  \protect\hyperlink{M-16}{M-16}.
+\item
+  \textbf{Lời giải.} Gọi \(s_n\) là số tập con của tập \(n\) phần tử.
+  \(s_0=1\) (chỉ có \(\emptyset\)). Với \(n\ge1\), cố định phần tử
+  \(a_n\): tập con không chứa \(a_n\): \(s_{n-1}\); chứa \(a_n\):
+  \(s_{n-1}\) (thêm \(a_n\) vào một tập con của \(n-1\) phần tử kia).
+\item
+  \textbf{Kết luận.} \(s_n=2s_{n-1}\) (\(n\ge1\)), \(s_0=1\); giải được
+  \(s_n=2^n\) (PTĐT \(\lambda=2\)).
+\item
+  \textbf{Kiểm tra.} \(s_1=2\) (\(\emptyset,\{a\}\)), \(s_2=4\) ✓.
+\item
+  \textbf{Biến thể (V1).} Số tập con \textbf{khác rỗng}:
+  \(t_n=2t_{n-1}+1\), \(t_1=1\) ⇒ \(t_n=2^n-1\).
+\item
+  \textbf{Lỗi thường gặp.} Điều kiện đầu \(s_0=0\) (quên \(\emptyset\)).
+\item
+  \textbf{Liên kết.} \protect\hyperlink{SET-02-E02}{SET-02-E02}.
+\end{itemize}
+
+\hypertarget{POS-01-E02}{%
+\subsection{POS-01-E02 · Đề S6 Câu 4a, S7 Câu 4a --- Chứng minh quan hệ
+thứ tự}\label{POS-01-E02}}
+
+\textbf{D1 · V0 · Đề {[}SV{]} S6-C4a, S7-C4a (2 × 1,0 đ) · Lời giải
+{[}SV{]} S3-p31--33}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} (S6) Trên \(\mathbb Z^+\):
+  \(aRb\Leftrightarrow a\mid b\). (S7) Trên \(\wp(X)\),
+  \(X\ne\emptyset\): \(ARB\Leftrightarrow A\subseteq B\). Chứng minh
+  \(R\) là quan hệ thứ tự.
+\item
+  \textbf{Nhận diện.} \protect\hyperlink{POS-01}{POS-01}. \textbf{Kiến
+  thức.} \protect\hyperlink{F-POS-01}{F-POS-01}. \textbf{Phương pháp.}
+  \protect\hyperlink{M-18}{M-18}.
+\item
+  \textbf{Lời giải.} \emph{(S6, chia hết)} Phản xạ: \(a=1\cdot a\) ⇒
+  \(a\mid a\). Phản xứng: \(b=ka\), \(a=jb\) (\(k,j\in\mathbb Z^+\)) ⇒
+  \(a=jka\) ⇒ \(jk=1\) ⇒ \(j=k=1\) ⇒ \(a=b\). Bắc cầu: \(b=ka\),
+  \(c=jb\) ⇒ \(c=(jk)a\) ⇒ \(a\mid c\). \emph{(S7, bao hàm)} Phản xạ:
+  mọi \(x\in A\) thì \(x\in A\) ⇒ \(A\subseteq A\). Phản xứng:
+  \(A\subseteq B\), \(B\subseteq A\) ⇒ \(A=B\) (định nghĩa hai tập bằng
+  nhau). Bắc cầu: \(x\in A\Rightarrow x\in B\Rightarrow x\in C\).
+\item
+  \textbf{Kết luận.} Cả hai là quan hệ thứ tự (không toàn phần).
+\item
+  \textbf{Kiểm tra.} Không toàn phần: \(2\nmid3\), \(3\nmid2\);
+  \(\{a\}\not\subseteq\{b\}\), \(\{b\}\not\subseteq\{a\}\).
+\item
+  \textbf{Biến thể (V4).} Trên \(\mathbb Z\) (có số âm) ``\(\mid\)''
+  \textbf{không} phản xứng ⇒ không là thứ tự
+  (\protect\hyperlink{POS-01-E01}{POS-01-E01}).
+\item
+  \textbf{Lỗi thường gặp.} Chỉ kiểm tra vài số cụ thể; quên nói \(j,k\)
+  \textbf{nguyên dương} khi suy ra \(j=k=1\) ---
+  \protect\hyperlink{T-17}{T-17}.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{POS-01-E01}{POS-01-E01}.
+\end{itemize}
+
+\hypertarget{POS-04-E02}{%
+\subsection{\texorpdfstring{POS-04-E02 · Đề S6 Câu 4b --- min, max, inf,
+sup trong
+\((\mathbb Z^+,\mid)\)}{POS-04-E02 · Đề S6 Câu 4b --- min, max, inf, sup trong (\textbackslash mathbb Z\^{}+,\textbackslash mid)}}\label{POS-04-E02}}
+
+\textbf{D2 · V4 · Đề {[}SV{]} S6-C4b (1,5 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Trong poset \((\mathbb Z^+,\mid)\), tìm min, max, inf và
+  sup của \(A=\{2,6,10,14,18\}\).
+\item
+  \textbf{Nhận diện.} ``min, max, inf, sup của tập \(A\)'' →
+  \protect\hyperlink{POS-04}{POS-04} (+
+  \protect\hyperlink{POS-03}{POS-03}).
+\item
+  \textbf{Kiến thức.} \protect\hyperlink{F-POS-03}{F-POS-03}: min/max là
+  phần tử nhỏ nhất/lớn nhất \textbf{thuộc \(A\)}; inf/sup là chặn dưới
+  lớn nhất/chặn trên nhỏ nhất \textbf{trong cả \(\mathbb Z^+\)}. Trong
+  \((\mathbb Z^+,\mid)\): chặn dưới chung = ước chung, chặn trên chung =
+  bội chung ⇒ \(\inf=\gcd\), \(\sup=\operatorname{lcm}\)
+  \textbf{{[}INFERRED{]}} (hệ quả trực tiếp của định nghĩa).
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-20}{M-20}.
+\item
+  \textbf{Lời giải.} \emph{min:} \(2\) chia hết mọi phần tử của \(A\) và
+  \(2\in A\) ⇒ \(\min A=2\). \emph{max:} cần phần tử của \(A\) chia hết
+  cho tất cả; \(18\) không chia hết cho \(10\), \(14\); không phần tử
+  nào thỏa ⇒ \textbf{không có} \(\max A\) (các phần tử tối đại của
+  \(A\): \(10,14,18\) --- \textbf{không} có 6 vì \(6\mid18\)).
+  \emph{inf:} chặn dưới = ước chung của \(A\) trong \(\mathbb Z^+\):
+  \(\{1,2\}\); lớn nhất (theo ``\textbar{}''): 2 ⇒ \(\inf A=\gcd=2\).
+  \emph{sup:} chặn trên = bội chung: các bội của
+  \(\operatorname{lcm}(2,6,10,14,18)=2\cdot3^2\cdot5\cdot7=630\); nhỏ
+  nhất: 630 ⇒ \(\sup A=630\).
+\item
+  \textbf{Kết luận.} \(\min A=2\); \(\max A\) không tồn tại;
+  \(\inf A=2\); \(\sup A=630\).
+\item
+  \textbf{Kiểm tra.} \(630/18=35\), \(630/14=45\), \(630/10=63\),
+  \(630/6=105\) ✓; mọi bội chung nhỏ hơn đều không có {[}CC{]}.
+\item
+  \textbf{Biến thể (V2).} Nếu đề hiểu min/max là \textbf{tối tiểu/tối
+  đại}: tối tiểu \(\{2\}\), tối đại \(\{10,14,18\}\) (\(6\mid18\) nên 6
+  không tối đại) --- nên ghi cả hai cách hiểu khi đề không rõ.
+\item
+  \textbf{Lỗi thường gặp.} Lấy \(\max A=18\) theo thứ tự \(\le\) thông
+  thường; tìm sup \textbf{trong} \(A\) thay vì trong \(\mathbb Z^+\) ---
+  \protect\hyperlink{T-19}{T-19}, \protect\hyperlink{T-33}{T-33}.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{POS-04-E01}{POS-04-E01}.
+\end{itemize}
+
+\hypertarget{POS-04-E03}{%
+\subsection{\texorpdfstring{POS-04-E03 · Đề S7 Câu 4b --- Phần tử nhỏ
+nhất, lớn nhất, inf, sup trong
+\((\wp(X),\subseteq)\)}{POS-04-E03 · Đề S7 Câu 4b --- Phần tử nhỏ nhất, lớn nhất, inf, sup trong (\textbackslash wp(X),\textbackslash subseteq)}}\label{POS-04-E03}}
+
+\textbf{D2 · V1 · Đề {[}SV{]} S7-C4b (1,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} \(X=\{a,b,c\}\), quan hệ \(\subseteq\) trên \(\wp(X)\).
+  Tìm phần tử nhỏ nhất, lớn nhất, inf, sup của
+  \(M=\{\{b\},\{c\},\{b,c\}\}\).
+\item
+  \textbf{Nhận diện.} \protect\hyperlink{POS-04}{POS-04}. \textbf{Kiến
+  thức.} \protect\hyperlink{F-POS-03}{F-POS-03}; trong
+  \((\wp(X),\subseteq)\): \(\sup=\) hợp, \(\inf=\) giao
+  \textbf{{[}INFERRED{]}}.
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-20}{M-20}.
+\item
+  \textbf{Lời giải.} \emph{Nhỏ nhất của \(M\):} cần phần tử của \(M\)
+  chứa trong mọi phần tử khác; \(\{b\}\not\subseteq\{c\}\) và
+  \(\{c\}\not\subseteq\{b\}\) ⇒ \textbf{không có}. \emph{Lớn nhất:}
+  \(\{b\}\subseteq\{b,c\}\), \(\{c\}\subseteq\{b,c\}\) ⇒ \(\{b,c\}\).
+  \emph{Chặn dưới} của \(M\) trong \(\wp(X)\): tập con của
+  \(\{b\}\cap\{c\}\cap\{b,c\}=\emptyset\) ⇒ chỉ có \(\emptyset\) ⇒
+  \(\inf M=\emptyset\). \emph{Chặn trên}: tập chứa \(\{b,c\}\):
+  \(\{b,c\}\), \(\{a,b,c\}\); nhỏ nhất \(\{b,c\}\) ⇒ \(\sup M=\{b,c\}\).
+\item
+  \textbf{Kết luận.} Nhỏ nhất: không có; lớn nhất: \(\{b,c\}\);
+  \(\inf M=\emptyset\); \(\sup M=\{b,c\}\).
+\item
+  \textbf{Kiểm tra.} Vét cạn 8 tập con của \(X\) theo định nghĩa chặn
+  {[}CC{]}. Lớn nhất tồn tại ⇒ \(\sup\) = lớn nhất ✓;
+  \(\inf=\emptyset\notin M\) --- hợp lệ.
+\item
+  \textbf{Biến thể (V1).} \(M'=\{\{a,b\},\{b,c\}\}\): không nhỏ nhất,
+  không lớn nhất; \(\inf=\{b\}\), \(\sup=\{a,b,c\}\).
+\item
+  \textbf{Lỗi thường gặp.} Kết luận ``không có inf'' vì
+  \(\emptyset\notin M\) --- \protect\hyperlink{T-19}{T-19},
+  \protect\hyperlink{T-33}{T-33}.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{POS-04-E02}{POS-04-E02}.
+\end{itemize}
+
+\hypertarget{BOO-05-E01}{%
+\subsection{BOO-05-E01 · Đề S6 Câu 5 --- Chứng minh trong đại số Bool từ
+tiên đề}\label{BOO-05-E01}}
+
+\textbf{D3 · V0 · Đề {[}SV{]} S6-C5 (1,0 đ) · Lời giải {[}CC{]} (kiểm
+trên \(B=\{0,1\}\) và \(P(\{1,2,3\})\))}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Giả sử \(\mathcal A\) là một đại số Bool, chứng minh rằng
+  nếu \(x\vee y=0\) thì \(x=0\) và \(y=0\).
+\item
+  \textbf{Nhận diện.} ``Giả sử \ldots{} là đại số Bool, chứng
+  minh\ldots{}'' → \protect\hyperlink{BOO-05}{BOO-05}: chỉ được dùng 5
+  tiên đề (S4-p6--7) và các luật đã chứng minh từ chúng.
+\item
+  \textbf{Kiến thức.} \protect\hyperlink{F-BOO-01}{F-BOO-01},
+  \protect\hyperlink{F-BOO-06}{F-BOO-06}.
+\item
+  \textbf{Phương pháp.} \protect\hyperlink{M-28}{M-28}: chứng minh trước
+  bổ đề thống trị và hấp thụ, rồi áp dụng.
+\item
+  \textbf{Lời giải.} \emph{Bổ đề 1 (thống trị):} \(x\wedge0=0\). Thật
+  vậy
+  \(x\wedge0=(x\wedge0)\vee0=(x\wedge0)\vee(x\wedge\bar x)=x\wedge(0\vee\bar x)=x\wedge\bar x=0\)
+  (trung hòa, bù, phân phối, trung hòa, bù). Theo giao hoán:
+  \(0\wedge y=0\). \emph{Bổ đề 2 (hấp thụ):} \(x\wedge(x\vee y)=x\).
+  Thật vậy
+  \(x\wedge(x\vee y)=(x\vee0)\wedge(x\vee y)=x\vee(0\wedge y)=x\vee0=x\)
+  (trung hòa, phân phối, bổ đề 1, trung hòa). \emph{Chứng minh:} giả sử
+  \(x\vee y=0\). Khi đó \(x=x\wedge(x\vee y)=x\wedge0=0\) (bổ đề 2, giả
+  thiết, bổ đề 1). Tương tự
+  \(y=y\wedge(y\vee x)=y\wedge(x\vee y)=y\wedge0=0\) (giao hoán).
+\item
+  \textbf{Kết luận.} \(x=0\) và \(y=0\).
+\item
+  \textbf{Kiểm tra.} Đúng trên \(B=\{0,1\}\) (bảng 4 dòng) và trên đại
+  số Bool \((P(\{1,2,3\}),\cap,\cup)\):
+  \(A\cup B=\emptyset\Rightarrow A=B=\emptyset\) {[}CC{]}.
+\item
+  \textbf{Biến thể (V1).} (đối ngẫu) Nếu \(x\wedge y=1\) thì \(x=1\) và
+  \(y=1\): dùng \(x\vee1=1\) và \(x\vee(x\wedge y)=x\).
+\item
+  \textbf{Lỗi thường gặp.} Dùng ngay ``\(x\le x\vee y\)'' hay luật hấp
+  thụ mà không chứng minh từ tiên đề; chứng minh bằng bảng chân trị trên
+  \(\{0,1\}\) (chỉ là \textbf{một} đại số Bool) ---
+  \protect\hyperlink{T-32}{T-32}.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{F-BOO-06}{F-BOO-06}.
+\end{itemize}
+
+\hypertarget{BOO-03-E06}{%
+\subsection{BOO-03-E06 · Đề S7 Câu 5 --- Karnaugh, hai công thức tối
+tiểu}\label{BOO-03-E06}}
+
+\textbf{D2 · V0 · Đề {[}SV{]} S7-C5 (2,0 đ) · Lời giải {[}CC{]}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Đề.} Dùng biểu đồ Karnaugh tìm (các) công thức đa thức tối
+  tiểu của \(f=\bar z(x\bar y\vee yt)\vee y(x\bar z\vee\bar xz)\).
+\item
+  \textbf{Nhận diện.} \protect\hyperlink{BOO-03}{BOO-03}. \textbf{Kiến
+  thức.} \protect\hyperlink{F-BOO-03}{F-BOO-03},
+  \protect\hyperlink{F-BOO-04}{F-BOO-04}. \textbf{Phương pháp.}
+  \protect\hyperlink{M-22}{M-22}.
+\item
+  \textbf{Lời giải.} Khai triển:
+  \(f=x\bar y\bar z\vee y\bar zt\vee xy\bar z\vee\bar xyz\). Kar(f) (7
+  ô):
+\end{itemize}
+
+\begin{longtable}[]{@{}lcccc@{}}
+\toprule\noalign{}
+& \(x\bar y\) & \(xy\) & \(\bar xy\) & \(\bar x\bar y\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(z\bar t\) & 0 & 0 & 1 & 0 \\
+\(zt\) & 0 & 0 & 1 & 0 \\
+\(\bar zt\) & 1 & 1 & 1 & 0 \\
+\(\bar z\bar t\) & 1 & 1 & 0 & 0 \\
+\end{longtable}
+
+Tế bào lớn: \(x\bar z\) (cột \(x\bar y,xy\) × hàng
+\(\bar zt,\bar z\bar t\)), \(\bar xyz\) (cột \(\bar xy\), hàng
+\(z\bar t,zt\)), \(\bar xyt\) (cột \(\bar xy\), hàng \(zt,\bar zt\)),
+\(y\bar zt\) (hàng \(\bar zt\), cột \(xy,\bar xy\)). Bắt buộc:
+\(x\bar z\) (ô \(x\bar y\bar z\bar t\)), \(\bar xyz\) (ô
+\(\bar xyz\bar t\)). Còn ô \(\bar xy\bar zt\): thuộc \(\bar xyt\) hoặc
+\(y\bar zt\) (cùng 3 từ đơn).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Kết luận.} Hai công thức tối tiểu:
+  \(f=x\bar z\vee\bar xyz\vee\bar xyt\) và
+  \(f=x\bar z\vee\bar xyz\vee y\bar zt\).
+\item
+  \textbf{Kiểm tra.} Vét cạn: đúng 4 tế bào lớn, 2 bắt buộc, 2 phủ tối
+  tiểu {[}CC{]}.
+\item
+  \textbf{Biến thể (V1).} Nếu đề bỏ hạng tử \(y\bar zt\) (tức
+  \(f=x\bar z\vee\bar xyz\)): đã tối tiểu, duy nhất.
+\item
+  \textbf{Lỗi thường gặp.} Khai triển \(\bar z(x\bar y\vee yt)\) thiếu
+  \(\bar z\) ở hạng tử thứ hai; chỉ đưa một công thức trong khi đề hỏi
+  ``hàm Bool tối tiểu'' --- nên ghi cả hai ---
+  \protect\hyperlink{T-21}{T-21}.
+\item
+  \textbf{Liên kết.} \protect\hyperlink{BOO-03-E02}{BOO-03-E02}.
+\end{itemize}
+
 \hypertarget{traps}{%
 \chapter{Danh mục bẫy \& lỗi thường gặp (Common Traps)}\label{traps}}
 
@@ -7824,6 +8951,48 @@ khuyên}\label{T-30}}
   \protect\hyperlink{BOO-03}{BOO-03}.
 \end{itemize}
 
+\hypertarget{T-32}{%
+\subsection{T-32 · Đại số Bool tổng quát: dùng luật chưa chứng minh hoặc
+dùng bảng chân trị}\label{T-32}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tình huống:} đề ``Giả sử \(\mathcal A\) là đại số Bool, chứng
+  minh\ldots{}'' nhưng bài làm dùng luật hấp thụ/thống trị như hiển
+  nhiên, hoặc lập bảng trên \(\{0,1\}\).
+\item
+  \textbf{Vì sao sai:} slide chỉ cho 5 tiên đề; \(\{0,1\}\) chỉ là
+  \textbf{một} đại số Bool.
+\item
+  \textbf{Cách sửa:} \protect\hyperlink{M-28}{M-28}, chứng minh bổ đề từ
+  tiên đề (\protect\hyperlink{F-BOO-06}{F-BOO-06}). \textbf{Liên quan:}
+  \protect\hyperlink{BOO-05}{BOO-05}. \textbf{Căn cứ:} S4-p5--7; đề S6
+  Câu 5.
+\end{itemize}
+
+\hypertarget{T-33}{%
+\subsection{\texorpdfstring{T-33 · min/max (trong \(A\)) khác inf/sup
+(trong cả
+poset)}{T-33 · min/max (trong A) khác inf/sup (trong cả poset)}}\label{T-33}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Tình huống:} đề S6, S7 hỏi đồng thời min, max, inf, sup; tìm
+  sup trong \(A\) hoặc kết luận ``không có inf'' vì inf \(\notin A\);
+  dùng thứ tự \(\le\) thay cho ``\textbar{}''.
+\item
+  \textbf{Cách sửa:} min/max phải \textbf{thuộc \(A\)} và so sánh được
+  với mọi phần tử của \(A\) \textbf{theo quan hệ đề cho}; inf/sup tìm
+  trong \textbf{toàn bộ} tập nền (\(\mathbb Z^+\), \(\wp(X)\)). Trong
+  \((\mathbb Z^+,\mid)\): inf = ƯCLN, sup = BCNN; trong
+  \((\wp(X),\subseteq)\): inf = giao, sup = hợp. \textbf{Liên quan:}
+  \protect\hyperlink{POS-04}{POS-04},
+  \protect\hyperlink{POS-04-E02}{POS-04-E02}. \textbf{Căn cứ:}
+  S3-p50--53; đề S6 Câu 4b, S7 Câu 4b.
+\end{itemize}
+
 \hypertarget{quickref}{%
 \chapter{Tra cứu nhanh (Quick Reference)}\label{quickref}}
 
@@ -8036,11 +9205,14 @@ Cần người dùng cung cấp
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-GAP-01 & \textbf{Không có đề cương / phạm vi thi chính thức} & Không
-khẳng định được chương nào thi, trọng số & Phạm vi = toàn bộ 5 chương
-slide, nhãn \textbf{{[}INFERRED{]}} & Đề cương học phần hoặc thông báo
-phạm vi thi \\
-GAP-02 & \textbf{Không có đề thi cũ / bài tập giảng viên giao riêng} &
+GAP-01 & \textbf{Không có đề cương / phạm vi thi chính thức} ---
+\emph{cập nhật 2026-11-26: có 2 đề thi cũ (S6, S7) cho thấy khung 5 câu,
+không có đồ thị; vẫn chưa có đề cương} & Không khẳng định được chương
+nào thi, trọng số & Phạm vi = toàn bộ 5 chương slide, nhãn
+\textbf{{[}INFERRED{]}} & Đề cương học phần hoặc thông báo phạm vi
+thi \\
+GAP-02 & Không có đề thi cũ --- \emph{đã giảm (2026-11-26): có 2 đề (S6,
+S7), xem Phân tích đề thi; 2 đề chưa đủ để thống kê tần suất tin cậy} &
 Không thống kê được tần suất dạng bài; dạng bài chỉ dựa vào ví dụ \&
 ``Bài tập'' trong slide & Không ghi tần suất; ví dụ bổ sung gắn
 \textbf{{[}AI-GENERATED PRACTICE{]}} & Đề thi các năm trước (kèm đáp án
@@ -8190,6 +9362,13 @@ CON-04 & S5-p22 & ``Đỉnh bậc 0 gọi là đỉnh cô lập, đỉnh bậc 1
 CON-05 & S5-p49 & ``Nếu G có 2k đỉnh bậc lẻ thì vẽ được bằng k nét'' ---
 đòi hỏi G liên thông, \(k\ge1\) (slide không nêu điều kiện) & Thêm điều
 kiện liên thông \textbf{{[}INFERRED{]}} \\
+CON-07 & Đề S6, S7 & Cả hai đề ghi \textbf{``Sinh viên không được sử
+dụng tài liệu''} --- trái với giả định open-book của spec S0 &
+\textbf{{[}CONFLICT{]} quan trọng.} Toolkit giữ nguyên nhưng khuyến nghị
+dùng để ôn tập; \textbf{cần người dùng xác nhận quy chế kỳ thi} \\
+CON-08 & S6 vs S7 & S6 thuộc học phần \emph{Toán rời rạc} mã 841102; S7
+thuộc \emph{Cấu trúc rời rạc} mã 841403 (trùng tên slide) & S7 có thẩm
+quyền cao hơn cho phạm vi hiện tại; S6 dùng tham khảo \\
 CON-06 & S3-p33/S3-p30 & Ký hiệu thứ tự ``≼'' không hiển thị trong PDF
 (ô trống) & Dùng \(\preceq\) \\
 \end{longtable}
@@ -8284,7 +9463,21 @@ hướng, đơn/đa/giả đồ thị, bậc, định lý bắt tay, ma trận k
 Fleury), đường đi ngắn nhất (Dijkstra, Ford--Bellman) & Văn bản tốt;
 \textbf{hình đồ thị chỉ có trong ảnh} → đã đọc bằng ảnh các trang
 20--35, 42, 51, 60, 71, 75, 84, 86 & Nguồn kiến thức chính \\
+S6 & Ảnh chụp đề thi ``Đề số 01'', \emph{Toán rời rạc} (841102), HK I
+2017--2018, ĐH Sài Gòn & Đề thi cũ (không đáp án) & 1 & 5 câu: tương
+đương \& suy luận; đếm tập con, \(2^n\); hệ thức đệ qui; quan hệ thứ tự,
+min, max, inf, sup; đại số Bool & Đọc được toàn bộ; vài chữ viết tay của
+sinh viên trên đề (bỏ qua) & Đề thi --- mức ưu tiên 4 \\
+S7 & Ảnh chụp đề thi ``Đề thi số 2'', \emph{Cấu trúc rời rạc} (841403),
+HK I 2023--2024, ĐH Sài Gòn & Đề thi cũ (không đáp án) & 1 & 5 câu: suy
+luận lời văn; đếm tập con; hệ thức; thứ tự trên \(\wp(X)\); Karnaugh &
+Đọc được toàn bộ (thông tin sinh viên đã bị che) & Đề thi --- mức ưu
+tiên 4 \\
 \end{longtable}
+
+Ảnh đề thi \textbf{không} được lưu vào kho mã; nội dung câu hỏi được
+chép lại trong chương ``Lời giải đề thi cũ'' (tệp
+06\_7\_Past\_Exams.md).
 
 \hypertarget{phuxe2n-loux1ea1i-nguux1ed3n}{%
 \section{Phân loại nguồn}\label{phuxe2n-loux1ea1i-nguux1ed3n}}

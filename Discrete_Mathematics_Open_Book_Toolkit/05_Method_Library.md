@@ -178,3 +178,12 @@ Mỗi phương pháp: **Mục đích · Dấu hiệu · Điều kiện · Quy tr
 
 - **Quy trình:** (1) dòng $k=0$: nguồn 0, còn lại $(\infty,-)$; (2) dòng $k$: với mỗi $v\ne u_0$, $L_k(v)=\min$ trên **mọi cung vào** $uv$ của $L_{k-1}(u)+w(uv)$ (dùng giá trị **dòng trước**); ghi $(L_k(v),u)$; (3) dòng $k$ trùng dòng $k-1$ ⇒ dừng, đọc khoảng cách; (4) tới $k=n$ chưa ổn định ⇒ có mạch âm — chỉ ra một mạch âm bằng truy vết nhãn.
 - **Ví dụ:** [GRA-07-E01](#GRA-07-E01), [GRA-07-E02](#GRA-07-E02). **Lỗi:** [T-28](#T-28). *Nguồn:* S5-p73–86.
+
+### M-28 · Chứng minh trong đại số Bool tổng quát {#M-28}
+- **Mục đích:** chứng minh một tính chất đúng trong **mọi** đại số Bool $(A,\wedge,\vee)$.
+- **Dấu hiệu:** "Giả sử $\mathcal A$ là một đại số Bool, chứng minh…".
+- **Điều kiện:** chỉ dùng 5 tiên đề (giao hoán, kết hợp, phân phối, trung hòa, bù) và bổ đề tự chứng minh.
+- **Quy trình:** (1) viết giả thiết dưới dạng đẳng thức; (2) xác định luật cần dùng (thống trị, hấp thụ, bù duy nhất…) và chứng minh chúng thành **bổ đề** ([F-BOO-06](#F-BOO-06)); (3) mẹo hay dùng: nhân/cộng với phần tử trung hòa ($x=x\vee0=x\wedge1$), thay $0=x\wedge\bar x$, $1=x\vee\bar x$, rồi phân phối; (4) ghi tên tiên đề ở mỗi dấu "=".
+- **Trình bày:** Bổ đề → Chứng minh chính; mỗi bước một tiên đề.
+- **Không nên dùng:** bảng chân trị trên $\{0,1\}$ (chỉ chứng minh cho một đại số cụ thể).
+- **Ví dụ:** [BOO-05-E01](#BOO-05-E01). **Lỗi:** [T-32](#T-32). *Nguồn:* S4-p5–7; đề thi S6.

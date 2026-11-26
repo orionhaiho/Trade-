@@ -6,8 +6,8 @@ Nhãn: **[SOURCE-VERIFIED]** có trong nguồn · **[CROSS-CHECKED]** kiểm tra
 
 | Mã | Khoảng trống | Ảnh hưởng | Cách xử lý hiện tại | Cần người dùng cung cấp |
 |---|---|---|---|---|
-| GAP-01 | **Không có đề cương / phạm vi thi chính thức** | Không khẳng định được chương nào thi, trọng số | Phạm vi = toàn bộ 5 chương slide, nhãn **[INFERRED]** | Đề cương học phần hoặc thông báo phạm vi thi |
-| GAP-02 | **Không có đề thi cũ / bài tập giảng viên giao riêng** | Không thống kê được tần suất dạng bài; dạng bài chỉ dựa vào ví dụ & "Bài tập" trong slide | Không ghi tần suất; ví dụ bổ sung gắn **[AI-GENERATED PRACTICE]** | Đề thi các năm trước (kèm đáp án nếu có) |
+| GAP-01 | **Không có đề cương / phạm vi thi chính thức** — *cập nhật 2026-11-26: có 2 đề thi cũ (S6, S7) cho thấy khung 5 câu, không có đồ thị; vẫn chưa có đề cương* | Không khẳng định được chương nào thi, trọng số | Phạm vi = toàn bộ 5 chương slide, nhãn **[INFERRED]** | Đề cương học phần hoặc thông báo phạm vi thi |
+| GAP-02 | Không có đề thi cũ — *đã giảm (2026-11-26): có 2 đề (S6, S7), xem Phân tích đề thi; 2 đề chưa đủ để thống kê tần suất tin cậy* | Không thống kê được tần suất dạng bài; dạng bài chỉ dựa vào ví dụ & "Bài tập" trong slide | Không ghi tần suất; ví dụ bổ sung gắn **[AI-GENERATED PRACTICE]** | Đề thi các năm trước (kèm đáp án nếu có) |
 | GAP-03 | Không có giáo trình (4 tài liệu tham khảo ở S1-p3 không được cung cấp) | Một số định nghĩa chỉ có ở mức slide; không có số trang giáo trình | Chỉ dẫn nguồn tới trang slide | (Tùy chọn) PDF giáo trình Nguyễn Duy Nhất/Trần Ngọc Hội |
 | GAP-04 | S2-p26 "Hệ thức đệ qui": slide chỉ có tiêu đề (nội dung không trích được, không có ảnh) | Không ảnh hưởng nội dung chính | Bỏ qua | — |
 | GAP-05 | S2 nói tới "nghiệm phức" không có; slide chỉ dạy PTĐT **nghiệm thực phân biệt / nghiệm kép** (S2-p43) | Trường hợp nghiệm phức **ngoài phạm vi slide** | Không đưa vào phần chính thức (ghi chú ở Traps) | Xác nhận có thi nghiệm phức không |
@@ -44,6 +44,8 @@ Nhãn: **[SOURCE-VERIFIED]** có trong nguồn · **[CROSS-CHECKED]** kiểm tra
 | CON-03 | S2-p6 | Chuồng bồ câu dùng $\lceil n/k\rceil$ — ký hiệu bị mất khi trích, đọc bằng ảnh | Theo nguồn |
 | CON-04 | S5-p22 | "Đỉnh bậc 0 gọi là đỉnh cô lập, đỉnh bậc 1 gọi là đỉnh treo" đặt trong mục đồ thị có hướng | Áp dụng cho cả vô hướng (nghĩa phổ biến) **[INFERRED]** |
 | CON-05 | S5-p49 | "Nếu G có 2k đỉnh bậc lẻ thì vẽ được bằng k nét" — đòi hỏi G liên thông, $k\ge1$ (slide không nêu điều kiện) | Thêm điều kiện liên thông **[INFERRED]** |
+| CON-07 | Đề S6, S7 | Cả hai đề ghi **"Sinh viên không được sử dụng tài liệu"** — trái với giả định open-book của spec S0 | **[CONFLICT] quan trọng.** Toolkit giữ nguyên nhưng khuyến nghị dùng để ôn tập; **cần người dùng xác nhận quy chế kỳ thi** |
+| CON-08 | S6 vs S7 | S6 thuộc học phần *Toán rời rạc* mã 841102; S7 thuộc *Cấu trúc rời rạc* mã 841403 (trùng tên slide) | S7 có thẩm quyền cao hơn cho phạm vi hiện tại; S6 dùng tham khảo |
 | CON-06 | S3-p33/S3-p30 | Ký hiệu thứ tự "≼" không hiển thị trong PDF (ô trống) | Dùng $\preceq$ |
 
 ## D. Câu hỏi cần người dùng xác nhận (gom một lần)

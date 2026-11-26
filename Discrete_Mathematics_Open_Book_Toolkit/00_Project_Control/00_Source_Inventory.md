@@ -10,6 +10,10 @@ Ngày kiểm kê: 2026-11-12. Tất cả vị trí nguồn trong bộ tài liệ
 | S3 | `03.pdf` — Chương 3: Quan hệ | Slide | 56 | Định nghĩa & tính chất quan hệ, ma trận biểu diễn, quan hệ tương đương, đồng dư, lớp tương đương, quan hệ thứ tự, thứ tự từ điển, Hasse, tối đại/tối tiểu, chặn trên/dưới, sup/inf, sắp xếp topo | Tốt; ký hiệu "≼" bị mất (hiển thị trống); trang 30 có ảnh lỗi "This image cannot currently be displayed" | Nguồn kiến thức chính |
 | S4 | `04.pdf` — Chương IV: Đại số Bool | Slide | 79 | Đại số Bool, hàm Bool, dạng nối rời chính tắc, công thức đa thức tối tiểu, biểu đồ Karnaugh (3–4 biến), tế bào lớn, thuật toán phủ, cổng logic, thiết kế mạch | **Kém khi trích văn bản** (mất toàn bộ dấu bù; bản đồ Karnaugh là hình) → toàn bộ ví dụ đã đọc lại bằng ảnh 90–200 dpi | Nguồn kiến thức chính |
 | S5 | `05.pdf` — Chương 5: Đồ thị | Slide | 86 | Đồ thị vô/có hướng, đơn/đa/giả đồ thị, bậc, định lý bắt tay, ma trận kề, đẳng cấu, đường đi–chu trình–liên thông, đỉnh khớp, cầu, Euler (điều kiện, Fleury), đường đi ngắn nhất (Dijkstra, Ford–Bellman) | Văn bản tốt; **hình đồ thị chỉ có trong ảnh** → đã đọc bằng ảnh các trang 20–35, 42, 51, 60, 71, 75, 84, 86 | Nguồn kiến thức chính |
+| S6 | Ảnh chụp đề thi "Đề số 01", *Toán rời rạc* (841102), HK I 2017–2018, ĐH Sài Gòn | Đề thi cũ (không đáp án) | 1 | 5 câu: tương đương & suy luận; đếm tập con, $2^n$; hệ thức đệ qui; quan hệ thứ tự, min, max, inf, sup; đại số Bool | Đọc được toàn bộ; vài chữ viết tay của sinh viên trên đề (bỏ qua) | Đề thi — mức ưu tiên 4 |
+| S7 | Ảnh chụp đề thi "Đề thi số 2", *Cấu trúc rời rạc* (841403), HK I 2023–2024, ĐH Sài Gòn | Đề thi cũ (không đáp án) | 1 | 5 câu: suy luận lời văn; đếm tập con; hệ thức; thứ tự trên $\wp(X)$; Karnaugh | Đọc được toàn bộ (thông tin sinh viên đã bị che) | Đề thi — mức ưu tiên 4 |
+
+Ảnh đề thi **không** được lưu vào kho mã; nội dung câu hỏi được chép lại trong chương "Lời giải đề thi cũ" (tệp 06_7_Past_Exams.md).
 
 ## Phân loại nguồn
 

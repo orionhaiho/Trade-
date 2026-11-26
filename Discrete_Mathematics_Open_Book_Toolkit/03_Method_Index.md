@@ -29,3 +29,4 @@
 | [M-25](#M-25) | Euler: kiểm tra điều kiện + Fleury | [GRA-05](#GRA-05) | [GRA-05-E01](#GRA-05-E01), [GRA-05-E02](#GRA-05-E02) | \pageref{M-25} |
 | [M-26](#M-26) | Dijkstra dạng bảng | [GRA-06](#GRA-06) | [GRA-06-E01](#GRA-06-E01) | \pageref{M-26} |
 | [M-27](#M-27) | Ford–Bellman dạng bảng | [GRA-07](#GRA-07) | [GRA-07-E01](#GRA-07-E01), [GRA-07-E02](#GRA-07-E02) | \pageref{M-27} |
+| [M-28](#M-28) | Chứng minh trong đại số Bool tổng quát | [BOO-05](#BOO-05) | [BOO-05-E01](#BOO-05-E01) | \pageref{M-28} |

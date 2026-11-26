@@ -13,6 +13,7 @@ Tra theo **từ khóa trong đề** → mã dạng bài → trang. Cột "Phân 
 | chặn trên, chặn dưới, sup, inf, $a\vee b$, $a\wedge b$ |  | [POS-04](#POS-04) |  | \pageref{POS-04} |
 | chia $k$ vật giống nhau cho $n$ người / hộp |  | [CNT-06](#CNT-06) | vật khác nhau → $n^k$ (CNT-04) | \pageref{CNT-06} |
 | chứng minh đẳng thức tập hợp | $A\setminus(B\cup C)=\dots$ | [SET-01](#SET-01) |  | \pageref{SET-01} |
+| chứng minh số tập con là $2^n$ [ĐỀ THI] | quy nạp hoặc nguyên lý nhân | [SET-02](#SET-02) | dạng hệ thức → REC-01 | \pageref{SET-02} |
 | chứng minh suy luận, $\therefore$, quy tắc suy diễn | tiền đề / vạch ngang / kết luận | [LOG-04](#LOG-04) | nghi sai → LOG-05 | \pageref{LOG-04} |
 | chứng minh theo trường hợp |  | [LOG-04](#LOG-04) | chia hết theo $n\bmod k$ → IND-01 | \pageref{LOG-04} |
 | chứng minh tương đương logic, $\Leftrightarrow$ | hai dạng mệnh đề | [LOG-03](#LOG-03) |  | \pageref{LOG-03} |
@@ -32,6 +33,7 @@ Tra theo **từ khóa trong đề** → mã dạng bài → trang. Cột "Phân 
 | Euler, đi qua mỗi cạnh đúng một lần, vẽ một nét, Königsberg |  | [GRA-05](#GRA-05) |  | \pageref{GRA-05} |
 | Fleury |  | [GRA-05](#GRA-05) |  | \pageref{GRA-05} |
 | Ford–Bellman, trọng số âm, mạch âm |  | [GRA-07](#GRA-07) |  | \pageref{GRA-07} |
+| giả sử … là đại số Bool, chứng minh rằng… [ĐỀ THI] | đại số Bool tổng quát | [BOO-05](#BOO-05) | hàm Bool cụ thể → BOO-01/03 | \pageref{BOO-05} |
 | giải hệ thức đệ qui, vế phải = 0 | thuần nhất | [REC-02](#REC-02) |  | \pageref{REC-02} |
 | hàm Bool, bảng chân trị, bỏ phiếu | mô tả bằng lời | [BOO-01](#BOO-01) |  | \pageref{BOO-01} |
 | hằng đúng, hằng sai, mâu thuẫn, chân lý |  | [LOG-02](#LOG-02) |  | \pageref{LOG-02} |
@@ -44,6 +46,7 @@ Tra theo **từ khóa trong đề** → mã dạng bài → trang. Cột "Phân 
 | lời văn: "nếu… thì…, biết rằng…, suy ra…" | đặt biến mệnh đề | [LOG-05](#LOG-05) | nếu chắc đúng → LOG-04 | \pageref{LOG-05} |
 | ma trận kề |  | [GRA-02](#GRA-02) | ma trận trọng số → GRA-06 | \pageref{GRA-02} |
 | mệnh đề? sơ cấp / phức hợp | danh sách câu nói | [LOG-01](#LOG-01) |  | \pageref{LOG-01} |
+| min, max, inf, sup của tập $A$ [ĐỀ THI] | trong $(\mathbb Z^+,\mid)$ hoặc $(\wp(X),\subseteq)$ | [POS-04](#POS-04) | inf = ƯCLN / giao; sup = BCNN / hợp | \pageref{POS-04} |
 | nguyên lý cộng / nhân, có bao nhiêu cách | các bước hoặc các phương án | [CNT-01](#CNT-01) | chọn nhóm → CNT-04 | \pageref{CNT-01} |
 | phản chứng, quy tắc mâu thuẫn | kết luận dạng $a\to b$ | [LOG-04](#LOG-04) |  | \pageref{LOG-04} |
 | phản xạ, đối xứng, phản xứng, bắc cầu |  | [REL-02](#REL-02) |  | \pageref{REL-02} |
@@ -57,6 +60,7 @@ Tra theo **từ khóa trong đề** → mã dạng bài → trang. Cột "Phân 
 | sắp xếp topo, thứ tự thực hiện công việc |  | [POS-05](#POS-05) |  | \pageref{POS-05} |
 | số nghiệm nguyên không âm $x_1+\dots+x_n=k$ | ràng buộc $\ge,\le,>$ | [CNT-06](#CNT-06) |  | \pageref{CNT-06} |
 | suy luận có đúng không, phản ví dụ |  | [LOG-05](#LOG-05) |  | \pageref{LOG-05} |
+| tập con $k$ phần tử, phần tử bé nhất / lớn nhất là $m$ [ĐỀ THI] | chọn phần còn lại từ số lớn hơn $m$ | [CNT-04](#CNT-04) | $C_{N-m}^{k-1}$ | \pageref{CNT-04} |
 | thiết kế mạch cầu dao / công tắc / đèn |  | [BOO-04](#BOO-04) |  | \pageref{BOO-04} |
 | thứ tự lượng từ $\forall x\exists y$ / $\exists y\forall x$ |  | [QNT-01](#QNT-01) |  | \pageref{QNT-01} |
 | thứ tự từ điển, so sánh chuỗi |  | [POS-02](#POS-02) |  | \pageref{POS-02} |
@@ -68,3 +72,4 @@ Tra theo **từ khóa trong đề** → mã dạng bài → trang. Cột "Phân 
 | vẽ biểu đồ Karnaugh; tế bào là kar của đơn thức nào |  | [BOO-02](#BOO-02) |  | \pageref{BOO-02} |
 | vế phải đa thức / $\beta^n P(n)$, nghiệm riêng | không thuần nhất | [REC-03](#REC-03) |  | \pageref{REC-03} |
 | vế phải là tổng nhiều dạng | nhiều $\beta$ khác nhau | [REC-04](#REC-04) |  | \pageref{REC-04} |
+| xâu nhị phân chứa / không chứa hai số 0 liên tiếp [ĐỀ THI] |  | [REC-01](#REC-01) | chứa: thêm hạng tử $2^{n-2}$ | \pageref{REC-01} |
