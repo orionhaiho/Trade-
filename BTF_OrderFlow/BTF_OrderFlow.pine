@@ -48,9 +48,9 @@ string ltf = timeframe.in_seconds(ltfInput) < timeframe.in_seconds(timeframe.per
 [lO, lH, lL, lC, lV] = request.security_lower_tf(syminfo.tickerid, ltf, [open, high, low, close, volume])
 
 // Nen dang chay: du lieu khung nho ve cham hon nen chart vai giay nen thieu mot it khoi luong.
-// Phan thieu duoc cong vao doan tu gia cuoi cua khung nho toi gia hien tai. Thieu qua nua thi dung chinh nen chart.
+// Phan thieu duoc cong vao doan tu gia cuoi cua khung nho toi gia hien tai. Nen cu ma thieu qua nua thi coi nhu khong co du lieu.
 float subVol = array.size(lV) > 0 ? nz(array.sum(lV)) : 0.0
-bool  useSub = array.size(lC) > 0 and subVol >= nz(volume) * 0.5
+bool  useSub = array.size(lC) > 0 and (barstate.islast or subVol >= nz(volume) * 0.5)
 int   nSub   = useSub ? array.size(lC) : 0
 float missV  = useSub ? math.max(nz(volume) - subVol, 0.0) : 0.0
 float lastC  = useSub ? array.get(lC, nSub - 1) : close
@@ -97,12 +97,19 @@ float topLvl = 0.0
 for r = 0 to nL - 1
     topLvl := math.max(topLvl, array.get(lvB, r) + array.get(lvS, r))
 // So sanh theo khoi luong tren 1 don vi gia, vi do cao muc gia co the doi theo bien do.
-// [1]: trung binh chi dung nen truoc do, khong tinh nen dang xet.
-float avgLvl = ta.sma(topLvl / step, avgLen)[1] * step
+// Chi tinh tren nen co du lieu khung nho: BTF chi cap khoang 1000 nen 1 phut gan nhat.
+// Trung binh lay truoc khi them nen dang xet, nen khong tinh chinh no.
+var float[] lvHist = array.new_float(0)
+float avgLvl = array.size(lvHist) >= math.min(10, avgLen) ? array.avg(lvHist) * step : na
+if useSub
+    array.push(lvHist, topLvl / step)
+    if array.size(lvHist) > avgLen
+        array.shift(lvHist)
 
 // ---------- Bong bong theo muc gia va hap thu ----------
 float rng     = high - low
-bool  ready   = not na(avgLvl) and not na(avgTr) and nz(avgLvl) > 0
+// Khong co du lieu khung nho thi khong ve bong: mau va muc gia se la doan mo.
+bool  ready   = useSub and not na(avgLvl) and not na(avgTr) and nz(avgLvl) > 0
 bool  sellAbs = false
 bool  buyAbs  = false
 float flowPx  = hlc3

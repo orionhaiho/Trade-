@@ -33,6 +33,6 @@ Có 3 điều kiện cảnh báo: hấp thụ bán, hấp thụ mua, hấp thụ
 - Trên M1, mỗi nến chỉ có một chiều nên delta rất thô.
 - Khối lượng từng mức giá được chia từ nến 1 phút. Đối chiếu footprint Binance ngày 31/12/2026 trên XAU, XAG, BTC, ETH (207 bóng, ngưỡng hạ xuống 0,6 để có nhiều mẫu): trung vị sai lệch vài %, từng bóng có thể lệch 20-50%. Màu đúng 26/37 bóng được tô; với ngưỡng mặc định mới có 4 bóng được tô để đối chiếu (đúng 1), quá ít để tin. Muốn biết bên nào chủ động, hãy xem Volume footprint.
 - Bóng trên nến đang chạy cập nhật liên tục và có thể đổi hoặc biến mất tới khi nến đóng (tắt được trong cài đặt). Sau khi đóng, số có thể chỉnh nhẹ khi BTF tải lại dữ liệu 1 phút. Mũi tên và cảnh báo chờ nến đóng.
-- Cần khoảng 150 nến lịch sử thì bóng mới bắt đầu hiện.
+- Bóng và mũi tên chỉ có trên nến còn dữ liệu 1 phút. BTF cấp khoảng 1000 nến 1 phút gần nhất, tức khoảng 200 nến M5 hoặc 66 nến M15. Nến cũ hơn không có bóng. 10 nến đầu của đoạn có dữ liệu cũng không có bóng vì chưa đủ để tính trung bình.
 - Vùng HVN và thang khối lượng thì cập nhật theo nến mới, nên vùng đang thấy có thể khác vùng tại thời điểm mũi tên cũ xuất hiện.
 - Chưa backtest hiệu quả. Đây không phải tín hiệu vào lệnh.
