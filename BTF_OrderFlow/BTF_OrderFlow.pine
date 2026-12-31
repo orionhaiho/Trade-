@@ -12,6 +12,7 @@ string G2 = "Heavy Absorption"
 string G3 = "HVN Profile"
 string G4 = "Volume Ladder (khong phai DOM)"
 string G5 = "Mau"
+string G6 = "Vung giang co"
 
 ltfInput   = input.timeframe("1", "Khung nho de tinh delta", group=G1)
 avgLen     = input.int(50, "So nen lay trung binh", minval=5, maxval=500, group=G1)
@@ -36,6 +37,11 @@ maxZones   = input.int(2, "So vung HVN toi da", minval=1, maxval=6, group=G3)
 showLadder = input.bool(true, "Hien thang khoi luong ben phai", group=G4)
 ladOffset  = input.int(1, "Cach nen cuoi (so nen)", minval=1, maxval=100, group=G4)
 ladWidth   = input.int(7, "Do rong toi da (so nen)", minval=5, maxval=150, group=G4)
+
+showZone   = input.bool(true, "Hien vung giang co", group=G6)
+zBars      = input.int(5, "So nen toi thieu", minval=3, maxval=50, group=G6)
+zAtr       = input.float(2.0, "Vung cao toi da (x bien do trung binh moi nen)", minval=0.5, step=0.1, group=G6)
+zPast      = input.int(1, "So vung cu giu lai", minval=0, maxval=10, group=G6)
 
 colBuy     = input.color(#26a69a, "Mua", group=G5)
 colSell    = input.color(#ef5350, "Ban", group=G5)
@@ -222,6 +228,100 @@ if sigUp
 if sigDown
     label.new(bar_index, high + atr * 0.8, "▼", style=label.style_none, textcolor=colSell, size=size.large)
 
+// ---------- Vung giang co ----------
+// Gia di ngang zBars nen trong bien do hep thi thanh vung. Bien vung co dinh tu luc do.
+// Rau vuot bien nhung dong cua ben trong la "quet"; dong cua ben ngoai la pha vo. Chi doi trang thai khi nen da dong.
+// Khong hien % mua ban: uoc luong tu nen gan nhu khong khop voi footprint that.
+var bool  zOn    = false
+var float zTop   = na
+var float zBot   = na
+var int   zStart = 0
+var int   zEnd   = -1
+var int   zSwHi  = 0
+var int   zSwLo  = 0
+var float[] zH = array.new_float(0)
+var float[] zL = array.new_float(0)
+var float[] zV = array.new_float(0)
+var int[]   zB = array.new_int(0)
+var box[]   zOldBox = array.new_box(0)
+var label[] zOldLab = array.new_label(0)
+var box[]   zNowBox = array.new_box(0)
+var label[] zNowLab = array.new_label(0)
+// So voi bien do cua chinh cac nen trong vung, nen dung duoc ca luc thi truong chay manh lan luc yen.
+float zUnit = ta.sma(ta.tr(true), zBars)
+float zHi   = ta.highest(high, zBars)
+float zLo   = ta.lowest(low, zBars)
+bool  zUp   = false
+bool  zDn   = false
+if showZone
+    // Luu cac nen nho cua vung (hoac cua zBars nen gan nhat khi chua co vung) de tinh khoi luong theo gia.
+    for i = 0 to nSeg - 1
+        bool ex = useSub and i == nSub
+        array.push(zH, ex ? math.max(lastC, close) : useSub ? array.get(lH, i) : high)
+        array.push(zL, ex ? math.min(lastC, close) : useSub ? array.get(lL, i) : low)
+        array.push(zV, ex ? missV : nz(useSub ? array.get(lV, i) : volume))
+        array.push(zB, bar_index)
+    if barstate.isconfirmed
+        if zOn
+            zUp := close > zTop
+            zDn := close < zBot
+            if zUp or zDn
+                if zPast > 0
+                    array.push(zOldBox, box.new(zStart, zTop, bar_index, zBot, border_color=color.new(colFlat, 50), bgcolor=color.new(colFlat, 88)))
+                    array.push(zOldLab, label.new(bar_index, zUp ? zTop : zBot, zUp ? "Phá lên" : "Phá xuống", style=zUp ? label.style_label_down : label.style_label_up, color=color.new(zUp ? colBuy : colSell, 50), textcolor=colText, size=size.small))
+                    if array.size(zOldBox) > zPast
+                        box.delete(array.shift(zOldBox))
+                        label.delete(array.shift(zOldLab))
+                zOn := false
+                zEnd := bar_index
+            else
+                zSwHi := zSwHi + (high > zTop ? 1 : 0)
+                zSwLo := zSwLo + (low < zBot ? 1 : 0)
+        else if bar_index - zBars + 1 > zEnd and not na(zUnit) and zHi > zLo and zHi - zLo <= zAtr * zUnit
+            zOn := true
+            zTop := zHi
+            zBot := zLo
+            zStart := bar_index - zBars + 1
+            zSwHi := 0
+            zSwLo := 0
+    int zFrom = zOn ? zStart : bar_index - zBars + 2
+    while array.size(zB) > 0 and (array.size(zB) > 0 ? array.get(zB, 0) : zFrom) < zFrom
+        array.shift(zB)
+        array.shift(zH)
+        array.shift(zL)
+        array.shift(zV)
+
+if showZone and barstate.islast
+    while array.size(zNowBox) > 0
+        box.delete(array.pop(zNowBox))
+    while array.size(zNowLab) > 0
+        label.delete(array.pop(zNowLab))
+    if zOn
+        int     zN  = 8
+        float   zS  = (zTop - zBot) / zN
+        float[] zP  = array.new_float(zN, 0.0)
+        float   tot = 0.0
+        for i = 0 to array.size(zB) - 1
+            float h = array.get(zH, i)
+            float l = array.get(zL, i)
+            float v = array.get(zV, i)
+            tot := tot + v
+            for k = 0 to zN - 1
+                float a = zBot + k * zS
+                float w = h > l ? math.max(math.min(h, a + zS) - math.max(l, a), 0.0) / (h - l) : (l >= a and (l < a + zS or k == zN - 1 and l <= zTop) ? 1.0 : 0.0)
+                array.set(zP, k, array.get(zP, k) + v * w)
+        int pk = 0
+        for k = 0 to zN - 1
+            if array.get(zP, k) > array.get(zP, pk)
+                pk := k
+        float pa = zBot + pk * zS
+        string st = close > zTop ? "ĐANG VƯỢT LÊN, chờ nến đóng" : close < zBot ? "ĐANG THỦNG, chờ nến đóng" : "Quét trên " + str.tostring(zSwHi) + " · dưới " + str.tostring(zSwLo)
+        string tx = "GIẰNG CO " + str.tostring(bar_index - zStart + 1) + " nến\n" + st
+        string tt = "Vùng: " + str.tostring(zBot, format.mintick) + " - " + str.tostring(zTop, format.mintick) + "\nTổng khối lượng: " + str.tostring(tot, "#") + "\nKhối lượng lớn nhất ở: " + str.tostring(pa, format.mintick) + " - " + str.tostring(pa + zS, format.mintick) + "\nBên nào chủ động: xem Volume footprint"
+        array.push(zNowBox, box.new(zStart, zTop, bar_index + 1, zBot, border_color=color.new(colText, 35), bgcolor=color.new(colFlat, 82)))
+        array.push(zNowBox, box.new(zStart, pa + zS, bar_index + 1, pa, border_color=color.new(colPoc, 40), bgcolor=color.new(colPoc, 60)))
+        array.push(zNowLab, label.new(zStart, zTop, tx, style=label.style_label_down, color=color.new(colFlat, 35), textcolor=colText, size=size.small, tooltip=tt))
+
 // ---------- Profile: vung HVN va thang khoi luong ----------
 var box[] drawn = array.new_box()
 
@@ -314,7 +414,7 @@ if barstate.islast and (showHvn or showLadder)
                         array.set(used, r, true)
                     if not nearUsed
                         color  cz = z == 1 ? colPoc : colHvn
-                        string tz = str.tostring(zb + zs, "#") + " | mua " + str.tostring(zb / math.max(zb + zs, 1.0) * 100, "#") + "%"
+                        string tz = str.tostring(zb + zs, "#")
                         array.push(drawn, box.new(bar_index - n + 1, ll + (b + 1) * pStep, bar_index, ll + a * pStep, border_color=color.new(cz, 70), bgcolor=color.new(cz, 82), text=tz, text_color=color.new(colText, 35), text_size=size.small, text_halign=text.align_right, text_valign=text.align_center))
                 else if pk >= 0
                     array.set(used, pk, true)
@@ -327,14 +427,14 @@ if barstate.islast and (showHvn or showLadder)
                 float s  = array.get(rSell, r)
                 float lo = ll + r * pStep + pStep * 0.1
                 float up = ll + (r + 1) * pStep - pStep * 0.1
-                int   wB = int(math.round(b / maxRow * ladWidth))
+                // Mot mau: ty le mua ban uoc luong tu nen khong du tin de to rieng.
                 int   wT = int(math.round((b + s) / maxRow * ladWidth))
-                if wB > 0
-                    array.push(drawn, box.new(x1 - wB, up, x1, lo, border_color=color.new(colBuy, 100), bgcolor=color.new(colBuy, 55)))
-                if wT > wB
-                    array.push(drawn, box.new(x1 - wT, up, x1 - wB, lo, border_color=color.new(colSell, 100), bgcolor=color.new(colSell, 55)))
+                if wT > 0
+                    array.push(drawn, box.new(x1 - wT, up, x1, lo, border_color=color.new(colHvn, 100), bgcolor=color.new(colHvn, 45)))
 
 // ---------- Canh bao ----------
 alertcondition(sigUp, "Hap thu ban (uu tien mua)", "OrderFlow: luc ban bi hap thu tai vung HVN")
 alertcondition(sigDown, "Hap thu mua (uu tien ban)", "OrderFlow: luc mua bi hap thu tai vung HVN")
 alertcondition(sigUp or sigDown, "Hap thu bat ky", "OrderFlow: co hap thu tai vung HVN")
+alertcondition(zUp, "Pha len vung giang co", "OrderFlow: nen dong cua TREN vung giang co")
+alertcondition(zDn, "Pha xuong vung giang co", "OrderFlow: nen dong cua DUOI vung giang co")
