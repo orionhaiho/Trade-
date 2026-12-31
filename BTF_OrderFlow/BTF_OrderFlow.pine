@@ -18,7 +18,7 @@ avgLen     = input.int(50, "So nen lay trung binh", minval=5, maxval=500, group=
 
 showBub    = input.bool(true, "Hien bong bong lenh lon", group=G2)
 volMult    = input.float(1.2, "Khoi luong >= x lan trung binh", minval=0.1, step=0.1, group=G2)
-deltaMult  = input.float(1.5, "|Delta| >= x lan trung binh", minval=0.1, step=0.1, group=G2)
+deltaMult  = input.float(2.0, "|Delta| >= x lan trung binh", minval=0.1, step=0.1, group=G2)
 rejectPct  = input.float(45, "Gia bat nguoc toi thieu (% bien do nen)", minval=10, maxval=95, group=G2)
 needHvn    = input.bool(true, "Mui ten chi hien tai vung HVN", group=G2)
 
@@ -26,11 +26,11 @@ showHvn    = input.bool(true, "Hien vung HVN", group=G3)
 lookback   = input.int(300, "So nen tinh profile", minval=50, maxval=1000, group=G3)
 rowsN      = input.int(48, "So hang gia", minval=12, maxval=100, group=G3)
 hvnMult    = input.float(1.4, "HVN >= x lan khoi luong trung binh moi hang", minval=1.0, step=0.1, group=G3)
-maxZones   = input.int(3, "So vung HVN toi da", minval=1, maxval=6, group=G3)
+maxZones   = input.int(2, "So vung HVN toi da", minval=1, maxval=6, group=G3)
 
 showLadder = input.bool(true, "Hien thang khoi luong ben phai", group=G4)
 ladOffset  = input.int(1, "Cach nen cuoi (so nen)", minval=1, maxval=100, group=G4)
-ladWidth   = input.int(11, "Do rong toi da (so nen)", minval=5, maxval=150, group=G4)
+ladWidth   = input.int(7, "Do rong toi da (so nen)", minval=5, maxval=150, group=G4)
 
 colBuy     = input.color(#26a69a, "Mua", group=G5)
 colSell    = input.color(#ef5350, "Ban", group=G5)
@@ -115,9 +115,9 @@ bool sigDown = buyAbs and (atHvn or not needHvn) and barstate.isconfirmed
 // Chi ve khi nen da dong nen khong ve lai.
 if showBub and isBig and barstate.isconfirmed
     float  k   = absDelta / avgDelta
-    string sz  = k >= deltaMult * 2.0 ? size.huge : k >= deltaMult * 1.5 ? size.large : k >= deltaMult * 1.2 ? size.normal : size.small
+    string sz  = k >= deltaMult * 2.0 ? size.large : k >= deltaMult * 1.4 ? size.normal : size.small
     bool   ab  = sellAbs or buyAbs
-    color  cb  = color.new(delta > 0 ? colBuy : colSell, ab ? 35 : 70)
+    color  cb  = color.new(delta > 0 ? colBuy : colSell, ab ? 35 : 78)
     string tip = (delta > 0 ? "Mua chu dong" : "Ban chu dong") + (ab ? " bi HAP THU" : "") + "\nDelta uoc luong: " + str.tostring(delta, "#") + "\nKhoi luong: " + str.tostring(volume, "#") + "\nGap " + str.tostring(k, "#.#") + " lan trung binh"
     label.new(bar_index, flowPx, str.tostring(absDelta, "#"), style=label.style_circle, color=cb, textcolor=colText, size=sz, tooltip=tip)
 
@@ -219,7 +219,7 @@ if barstate.islast and (showHvn or showLadder)
                     if not nearUsed
                         color  cz = z == 1 ? colPoc : colHvn
                         string tz = str.tostring(zb + zs, "#") + " | mua " + str.tostring(zb / math.max(zb + zs, 1.0) * 100, "#") + "%"
-                        array.push(drawn, box.new(bar_index - n + 1, ll + (b + 1) * step, bar_index, ll + a * step, border_color=color.new(cz, 40), bgcolor=color.new(cz, 60), text=tz, text_color=colText, text_size=size.small, text_halign=text.align_right, text_valign=text.align_center))
+                        array.push(drawn, box.new(bar_index - n + 1, ll + (b + 1) * step, bar_index, ll + a * step, border_color=color.new(cz, 70), bgcolor=color.new(cz, 82), text=tz, text_color=color.new(colText, 35), text_size=size.small, text_halign=text.align_right, text_valign=text.align_center))
                 else if pk >= 0
                     array.set(used, pk, true)
 
@@ -234,9 +234,9 @@ if barstate.islast and (showHvn or showLadder)
                 int   wB = int(math.round(b / maxRow * ladWidth))
                 int   wT = int(math.round((b + s) / maxRow * ladWidth))
                 if wB > 0
-                    array.push(drawn, box.new(x1 - wB, up, x1, lo, border_color=color.new(colBuy, 100), bgcolor=color.new(colBuy, 25)))
+                    array.push(drawn, box.new(x1 - wB, up, x1, lo, border_color=color.new(colBuy, 100), bgcolor=color.new(colBuy, 55)))
                 if wT > wB
-                    array.push(drawn, box.new(x1 - wT, up, x1 - wB, lo, border_color=color.new(colSell, 100), bgcolor=color.new(colSell, 25)))
+                    array.push(drawn, box.new(x1 - wT, up, x1 - wB, lo, border_color=color.new(colSell, 100), bgcolor=color.new(colSell, 55)))
 
 // ---------- Canh bao ----------
 alertcondition(sigUp, "Hap thu ban (uu tien mua)", "OrderFlow: luc ban bi hap thu tai vung HVN")
