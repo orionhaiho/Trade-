@@ -16,10 +16,12 @@ string G5 = "Mau"
 ltfInput   = input.timeframe("1", "Khung nho de tinh delta", group=G1)
 avgLen     = input.int(50, "So nen lay trung binh", minval=5, maxval=500, group=G1)
 
-showBub    = input.bool(true, "Hien bong bong lenh lon", group=G2)
-volMult    = input.float(1.2, "Khoi luong >= x lan trung binh", minval=0.1, step=0.1, group=G2)
-deltaMult  = input.float(2.0, "|Delta| >= x lan trung binh", minval=0.1, step=0.1, group=G2)
-rejectPct  = input.float(45, "Gia bat nguoc toi thieu (% bien do nen)", minval=10, maxval=95, group=G2)
+showBub    = input.bool(true, "Hien bong bong khoi luong lon theo muc gia", group=G2)
+bubMult    = input.float(1.6, "Khoi luong tai muc gia >= x lan trung binh", minval=0.1, step=0.1, group=G2)
+sidePct    = input.float(90, "To mau khi mot ben chiem >= % (duoi muc nay la xam)", minval=55, maxval=100, group=G2)
+liveBub    = input.bool(true, "Cap nhat ngay tren nen dang chay", group=G2)
+maxPerBar  = input.int(2, "So bong toi da moi nen", minval=1, maxval=5, group=G2)
+rejectPct  = input.float(45, "Gia dong cua cach muc gia toi thieu (% bien do nen)", minval=10, maxval=95, group=G2)
 needHvn    = input.bool(true, "Mui ten chi hien tai vung HVN", group=G2)
 
 showHvn    = input.bool(true, "Hien vung HVN", group=G3)
@@ -37,60 +39,117 @@ colSell    = input.color(#ef5350, "Ban", group=G5)
 colPoc     = input.color(#d4941e, "Vung HVN lon nhat (POC)", group=G5)
 colHvn     = input.color(#3f5fa8, "Vung HVN khac", group=G5)
 colText    = input.color(#ffffff, "Chu", group=G5)
+colFlat    = input.color(#787b86, "Chua ro ben nao", group=G5)
+stepIn     = input.float(0, "Do cao moi muc gia (0 = tu dong)", minval=0, step=0.1, group=G2)
 
 // ---------- Delta uoc luong tu nen khung nho ----------
 // Khung nho phai nho hon khung chart, neu khong thi dung chinh khung chart.
 string ltf = timeframe.in_seconds(ltfInput) < timeframe.in_seconds(timeframe.period) ? ltfInput : timeframe.period
 [lO, lH, lL, lC, lV] = request.security_lower_tf(syminfo.tickerid, ltf, [open, high, low, close, volume])
 
+// Nen dang chay: du lieu khung nho ve cham hon nen chart vai giay nen thieu mot it khoi luong.
+// Phan thieu duoc cong vao doan tu gia cuoi cua khung nho toi gia hien tai. Thieu qua nua thi dung chinh nen chart.
+float subVol = array.size(lV) > 0 ? nz(array.sum(lV)) : 0.0
+bool  useSub = array.size(lC) > 0 and subVol >= nz(volume) * 0.5
+int   nSub   = useSub ? array.size(lC) : 0
+float missV  = useSub ? math.max(nz(volume) - subVol, 0.0) : 0.0
+float lastC  = useSub ? array.get(lC, nSub - 1) : close
+int   nSeg   = useSub ? nSub + (missV > 0 ? 1 : 0) : 1
+float atr   = ta.atr(14)
+// Do cao muc gia tu dong: khoang 1/4 bien do trung binh, lam tron ve 1, 2, 5 x 10^k de luoi gia on dinh.
+float avgTr = ta.sma(ta.tr(true), 100)[1]
+// 100 nen dau chua co trung binh: tam dung bien do cua chinh nen do (chua ve bong o doan nay).
+float rawSt = math.max(nz(avgTr, high - low) * 0.25, syminfo.mintick)
+float pw    = math.pow(10, math.floor(math.log10(rawSt)))
+float mant  = rawSt / pw
+float step  = stepIn > 0 ? stepIn : math.max(syminfo.mintick, (mant < 1.5 ? 1 : mant < 3.5 ? 2 : mant < 7.5 ? 5 : 10) * pw)
+
+// Chia khoi luong tung nen nho vao cac muc gia ma no di qua.
+int     g0  = int(math.floor(low / step))
+int     nL  = math.max(1, math.min(200, int(math.floor(high / step)) - g0 + 1))
+float[] lvB = array.new_float(nL, 0.0)
+float[] lvS = array.new_float(nL, 0.0)
 float buyVol  = 0.0
 float sellVol = 0.0
-float topBuy  = 0.0
-float topSell = 0.0
-float pxBuy   = hlc3
-float pxSell  = hlc3
-int   nSub    = array.size(lC)
-if nSub > 0
-    for i = 0 to nSub - 1
-        float o = array.get(lO, i)
-        float c = array.get(lC, i)
-        float v = nz(array.get(lV, i))
-        float px = (array.get(lH, i) + array.get(lL, i) + c) / 3
-        if c > o
-            buyVol := buyVol + v
-            if v > topBuy
-                topBuy := v
-                pxBuy := px
-        else if c < o
-            sellVol := sellVol + v
-            if v > topSell
-                topSell := v
-                pxSell := px
-else
-    buyVol := close > open ? nz(volume) : 0.0
-    sellVol := close < open ? nz(volume) : 0.0
+for i = 0 to nSeg - 1
+    bool ex = useSub and i == nSub
+    float o = ex ? lastC : useSub ? array.get(lO, i) : open
+    float h = ex ? math.max(lastC, close) : useSub ? array.get(lH, i) : high
+    float l = ex ? math.min(lastC, close) : useSub ? array.get(lL, i) : low
+    float c = ex ? close : useSub ? array.get(lC, i) : close
+    float v = ex ? missV : nz(useSub ? array.get(lV, i) : volume)
+    // Nen doji khong co chieu: chia doi.
+    float vB = c > o ? v : c < o ? 0.0 : v / 2
+    float vS = v - vB
+    if c > o
+        buyVol := buyVol + v
+    if c < o
+        sellVol := sellVol + v
+    int r0 = math.max(0, math.min(nL - 1, int(math.floor(l / step)) - g0))
+    int r1 = math.max(r0, math.min(nL - 1, int(math.floor(h / step)) - g0))
+    for r = r0 to r1
+        float lo = (g0 + r) * step
+        float w  = r0 == r1 ? 1.0 : math.max(math.min(h, lo + step) - math.max(l, lo), 0.0) / math.max(h - l, syminfo.mintick)
+        array.set(lvB, r, array.get(lvB, r) + vB * w)
+        array.set(lvS, r, array.get(lvS, r) + vS * w)
 
-float delta    = buyVol - sellVol
-float absDelta = math.abs(delta)
-// [1]: trung binh chi dung nen da dong truoc do, khong tinh nen dang xet.
-float avgVol   = ta.sma(nz(volume), avgLen)[1]
-float avgDelta = ta.sma(absDelta, avgLen)[1]
-float atr      = ta.atr(14)
+float topLvl = 0.0
+for r = 0 to nL - 1
+    topLvl := math.max(topLvl, array.get(lvB, r) + array.get(lvS, r))
+// So sanh theo khoi luong tren 1 don vi gia, vi do cao muc gia co the doi theo bien do.
+// [1]: trung binh chi dung nen truoc do, khong tinh nen dang xet.
+float avgLvl = ta.sma(topLvl / step, avgLen)[1] * step
 
-// ---------- Lenh lon va hap thu ----------
-float rng      = high - low
-float closePos = rng > 0 ? (close - low) / rng * 100 : 50.0
-bool  ready    = not na(avgVol) and not na(avgDelta)
-bool  isBig    = ready and avgDelta > 0 and volume >= volMult * avgVol and absDelta >= deltaMult * avgDelta
-bool  bigBuy   = isBig and delta > 0
-bool  bigSell  = isBig and delta < 0
-// Ban manh nhung gia dong cua bat nguoc len: luc ban bi hap thu. Mua manh thi nguoc lai.
-bool  sellAbs  = bigSell and closePos >= rejectPct
-bool  buyAbs   = bigBuy and closePos <= 100 - rejectPct
+// ---------- Bong bong theo muc gia va hap thu ----------
+float rng     = high - low
+bool  ready   = not na(avgLvl) and not na(avgTr) and nz(avgLvl) > 0
+bool  sellAbs = false
+bool  buyAbs  = false
+float flowPx  = hlc3
+float flowV   = 0.0
+if ready and topLvl >= bubMult * avgLvl and (liveBub or barstate.isconfirmed)
+    bool[] taken = array.new_bool(nL, false)
+    for q = 1 to maxPerBar
+        int   pk  = -1
+        float pkV = 0.0
+        for r = 0 to nL - 1
+            float tv = array.get(lvB, r) + array.get(lvS, r)
+            if not array.get(taken, r) and tv >= bubMult * avgLvl
+                // Bang nhau (thuong gap tren M1): lay muc gan gia trung binh cua nen.
+                bool nearer = pk >= 0 and math.abs((g0 + r + 0.5) * step - hlc3) < math.abs((g0 + pk + 0.5) * step - hlc3)
+                if tv > pkV * 1.000001 or (tv >= pkV * 0.999999 and nearer)
+                    pkV := tv
+                    pk := r
+        if pk >= 0
+            // Muc ke ben khong duoc co bong rieng, tranh chong len nhau.
+            for r = math.max(0, pk - 1) to math.min(nL - 1, pk + 1)
+                array.set(taken, r, true)
+            float px    = math.max(low, math.min(high, (g0 + pk + 0.5) * step))
+            float d     = array.get(lvB, pk) - array.get(lvS, pk)
+            float share = d / pkV
+            // Mau chi la uoc luong nen chi to khi gan nhu mot chieu.
+            float need  = sidePct / 50 - 1
+            bool  isB   = share >= need
+            bool  isS   = share <= -need
+            // Ban manh tai muc gia nhung nen dong cua cao hon han: luc ban bi hap thu. Mua thi nguoc lai.
+            bool  absS  = isS and rng > 0 and (close - px) / math.max(rng, syminfo.mintick) * 100 >= rejectPct
+            bool  absB  = isB and rng > 0 and (px - close) / math.max(rng, syminfo.mintick) * 100 >= rejectPct
+            if (absS or absB) and pkV > flowV
+                flowV := pkV
+                flowPx := px
+                sellAbs := absS
+                buyAbs := absB
+            // Nen dang chay: bong con doi theo gia. Nen da dong thi giu nguyen.
+            if showBub
+                float  k   = pkV / avgLvl
+                string sz  = k >= bubMult * 1.8 ? size.large : k >= bubMult * 1.3 ? size.normal : size.small
+                color  cb  = color.new(isB ? colBuy : isS ? colSell : colFlat, absS or absB ? 35 : 72)
+                string who = isB ? "Mua troi hon" : isS ? "Ban troi hon" : "Chua ro ben nao"
+                string tip = who + (absS or absB ? ", bi HAP THU" : "") + "\nMuc gia: " + str.tostring((g0 + pk) * step) + " - " + str.tostring((g0 + pk + 1) * step) + "\nKhoi luong tai muc: " + str.tostring(pkV, "#") + "\nMua uoc luong: " + str.tostring((share + 1) * 50, "#") + "%\nGap " + str.tostring(k, "#.#") + " lan trung binh" + (barstate.isconfirmed ? "" : "\nNEN DANG CHAY, con thay doi")
+                label.new(bar_index, px, str.tostring(pkV, "#"), style=label.style_circle, color=cb, textcolor=colText, size=sz, tooltip=tip)
 
-// Muc khoi luong tai gia bong bong, chi tu cac nen TRUOC nen nay (khong nhin tuong lai).
-float flowPx  = delta < 0 ? pxSell : pxBuy
-bool  atHvn   = false
+// Muc khoi luong tai gia hap thu, chi tu cac nen TRUOC nen nay (khong nhin tuong lai).
+bool atHvn = false
 if (sellAbs or buyAbs) and bar_index > avgLen
     int   n     = math.min(lookback, bar_index)
     float hh    = high[1]
@@ -112,15 +171,6 @@ if (sellAbs or buyAbs) and bar_index > avgLen
 bool sigUp   = sellAbs and (atHvn or not needHvn) and barstate.isconfirmed
 bool sigDown = buyAbs and (atHvn or not needHvn) and barstate.isconfirmed
 
-// Chi ve khi nen da dong nen khong ve lai.
-if showBub and isBig and barstate.isconfirmed
-    float  k   = absDelta / avgDelta
-    string sz  = k >= deltaMult * 2.0 ? size.large : k >= deltaMult * 1.4 ? size.normal : size.small
-    bool   ab  = sellAbs or buyAbs
-    color  cb  = color.new(delta > 0 ? colBuy : colSell, ab ? 35 : 78)
-    string tip = (delta > 0 ? "Mua chu dong" : "Ban chu dong") + (ab ? " bi HAP THU" : "") + "\nDelta uoc luong: " + str.tostring(delta, "#") + "\nKhoi luong: " + str.tostring(volume, "#") + "\nGap " + str.tostring(k, "#.#") + " lan trung binh"
-    label.new(bar_index, flowPx, str.tostring(absDelta, "#"), style=label.style_circle, color=cb, textcolor=colText, size=sz, tooltip=tip)
-
 if sigUp
     label.new(bar_index, low - atr * 0.8, "▲", style=label.style_none, textcolor=colBuy, size=size.large)
 if sigDown
@@ -141,16 +191,16 @@ if barstate.islast and (showHvn or showLadder)
     for i = 0 to n - 1
         hh := math.max(hh, high[i])
         ll := math.min(ll, low[i])
-    float step = (hh - ll) / rowsN
+    float pStep = (hh - ll) / rowsN
 
-    if step > 0
+    if pStep > 0
         float[] rBuy  = array.new_float(rowsN, 0.0)
         float[] rSell = array.new_float(rowsN, 0.0)
         for i = 0 to n - 1
             float h  = high[i]
             float l  = low[i]
-            int   r0 = math.max(0, math.min(rowsN - 1, int(math.floor((l - ll) / step))))
-            int   r1 = math.max(r0, math.min(rowsN - 1, int(math.floor((h - ll) / step))))
+            int   r0 = math.max(0, math.min(rowsN - 1, int(math.floor((l - ll) / pStep))))
+            int   r1 = math.max(r0, math.min(rowsN - 1, int(math.floor((h - ll) / pStep))))
             float sp = math.max(h - l, syminfo.mintick)
             float bv = nz(buyVol[i])
             float sv = nz(sellVol[i])
@@ -159,8 +209,8 @@ if barstate.islast and (showHvn or showLadder)
             bv := bv + rest / 2
             sv := sv + rest / 2
             for r = r0 to r1
-                float lo = ll + r * step
-                float w  = r0 == r1 ? 1.0 : math.max(math.min(h, lo + step) - math.max(l, lo), 0.0) / sp
+                float lo = ll + r * pStep
+                float w  = r0 == r1 ? 1.0 : math.max(math.min(h, lo + pStep) - math.max(l, lo), 0.0) / sp
                 array.set(rBuy, r, array.get(rBuy, r) + bv * w)
                 array.set(rSell, r, array.get(rSell, r) + sv * w)
 
@@ -219,7 +269,7 @@ if barstate.islast and (showHvn or showLadder)
                     if not nearUsed
                         color  cz = z == 1 ? colPoc : colHvn
                         string tz = str.tostring(zb + zs, "#") + " | mua " + str.tostring(zb / math.max(zb + zs, 1.0) * 100, "#") + "%"
-                        array.push(drawn, box.new(bar_index - n + 1, ll + (b + 1) * step, bar_index, ll + a * step, border_color=color.new(cz, 70), bgcolor=color.new(cz, 82), text=tz, text_color=color.new(colText, 35), text_size=size.small, text_halign=text.align_right, text_valign=text.align_center))
+                        array.push(drawn, box.new(bar_index - n + 1, ll + (b + 1) * pStep, bar_index, ll + a * pStep, border_color=color.new(cz, 70), bgcolor=color.new(cz, 82), text=tz, text_color=color.new(colText, 35), text_size=size.small, text_halign=text.align_right, text_valign=text.align_center))
                 else if pk >= 0
                     array.set(used, pk, true)
 
@@ -229,8 +279,8 @@ if barstate.islast and (showHvn or showLadder)
             for r = 0 to rowsN - 1
                 float b  = array.get(rBuy, r)
                 float s  = array.get(rSell, r)
-                float lo = ll + r * step + step * 0.1
-                float up = ll + (r + 1) * step - step * 0.1
+                float lo = ll + r * pStep + pStep * 0.1
+                float up = ll + (r + 1) * pStep - pStep * 0.1
                 int   wB = int(math.round(b / maxRow * ladWidth))
                 int   wT = int(math.round((b + s) / maxRow * ladWidth))
                 if wB > 0

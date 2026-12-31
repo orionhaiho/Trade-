@@ -19,8 +19,8 @@ Giá XAUUSDT lệch vài USD so với XAUUSD của broker, nên không chép ngu
 | Thành phần | Ý nghĩa |
 |---|---|
 | Vùng cam / xanh dương | HVN: vùng giá giao dịch nhiều nhất trong 300 nến. Cam là vùng lớn nhất. Nhãn: tổng khối lượng và % mua |
-| Bong bóng | Nến có khối lượng và delta lớn bất thường. Xanh là mua, đỏ là bán, số là độ lớn delta, càng to càng bất thường |
-| Bong bóng đậm | Hấp thụ: bán mạnh nhưng giá bật lên, hoặc mua mạnh nhưng giá bị đẩy xuống |
+| Bong bóng | Mức giá trong nến có khối lượng lớn bất thường (tối đa 2 bóng mỗi nến). Số là khối lượng tại mức giá đó. Xanh / đỏ khi ước lượng gần như một chiều mua / bán, xám khi chưa rõ |
+| Bong bóng đậm | Hấp thụ: bán mạnh tại mức giá nhưng nến đóng cửa cao hơn hẳn, hoặc ngược lại với mua |
 | Mũi tên ▲ / ▼ | Hấp thụ xảy ra tại vùng khối lượng cao |
 | Thang bên phải | Khối lượng mua / bán đã giao dịch theo từng mức giá |
 
@@ -31,5 +31,8 @@ Có 3 điều kiện cảnh báo: hấp thụ bán, hấp thụ mua, hấp thụ
 - Delta là **ước lượng** từ màu nến khung nhỏ. Với vàng và Forex, khối lượng là tick volume, không phải số hợp đồng như trên GC futures.
 - Thang bên phải **không phải DOM / MBO**. Nó không cho biết lệnh đang chờ.
 - Trên M1, mỗi nến chỉ có một chiều nên delta rất thô.
-- Bong bóng và mũi tên chỉ hiện khi nến đã đóng và không vẽ lại. Vùng HVN và thang khối lượng thì cập nhật theo nến mới, nên vùng đang thấy có thể khác vùng tại thời điểm mũi tên cũ xuất hiện.
+- Khối lượng từng mức giá được chia từ nến 1 phút. Đối chiếu footprint Binance ngày 31/12/2026 trên XAU, XAG, BTC, ETH (207 bóng, ngưỡng hạ xuống 0,6 để có nhiều mẫu): trung vị sai lệch vài %, từng bóng có thể lệch 20-50%. Màu đúng 26/37 bóng được tô; với ngưỡng mặc định mới có 4 bóng được tô để đối chiếu (đúng 1), quá ít để tin. Muốn biết bên nào chủ động, hãy xem Volume footprint.
+- Bóng trên nến đang chạy cập nhật liên tục và có thể đổi hoặc biến mất tới khi nến đóng (tắt được trong cài đặt). Sau khi đóng, số có thể chỉnh nhẹ khi BTF tải lại dữ liệu 1 phút. Mũi tên và cảnh báo chờ nến đóng.
+- Cần khoảng 150 nến lịch sử thì bóng mới bắt đầu hiện.
+- Vùng HVN và thang khối lượng thì cập nhật theo nến mới, nên vùng đang thấy có thể khác vùng tại thời điểm mũi tên cũ xuất hiện.
 - Chưa backtest hiệu quả. Đây không phải tín hiệu vào lệnh.
