@@ -4,7 +4,7 @@ Chỉ báo Pine cho [BTF Chart Pro](https://bottradeforex.com/chart-pro), mã ng
 
 ## Cài vào chart
 
-1. Mở BTF Chart Pro, mở **Script Editor**. Trên máy tính là nút **{ }** ở thanh trên. Trên điện thoại, mở **Indicators**, rồi vào mục script của bạn và bấm **＋ Tạo script mới (Script Editor)**.
+1. Mở BTF Chart Pro, mở **Script Editor**. Trên máy tính là nút **{ }** ở thanh trên. Trên điện thoại, bấm nút **⋯** ở thanh dưới, kéo tới mục **Công cụ**, chọn **Script Editor**.
 2. Xoá hết mã trong editor, dán toàn bộ `BTF_OrderFlow.pine`, lưu và thêm vào chart.
 3. Dùng khung M5 hoặc M15 với khung nhỏ 1 phút.
 
