@@ -16,12 +16,15 @@ string G5 = "Mau"
 ltfInput   = input.timeframe("1", "Khung nho de tinh delta", group=G1)
 avgLen     = input.int(50, "So nen lay trung binh", minval=5, maxval=500, group=G1)
 
-showBub    = input.bool(true, "Hien bong bong khoi luong lon theo muc gia", group=G2)
-bubMult    = input.float(1.6, "Khoi luong tai muc gia >= x lan trung binh", minval=0.1, step=0.1, group=G2)
-sidePct    = input.float(90, "To mau khi mot ben chiem >= % (duoi muc nay la xam)", minval=55, maxval=100, group=G2)
+showBub    = input.bool(true, "Hien bong bong", group=G2)
+bubMode    = input.string("Rau nen", "Kieu bong", options=["Rau nen", "Moi muc gia"], group=G2)
+wickMult   = input.float(1.0, "Rau nen: khoi luong o rau >= x lan khoi luong nen trung binh", minval=0.1, step=0.1, group=G2)
+wickPct    = input.float(40, "Rau nen: rau dai toi thieu (% bien do nen)", minval=10, maxval=95, group=G2)
+bubMult    = input.float(1.6, "Moi muc gia: khoi luong tai muc >= x lan trung binh", minval=0.1, step=0.1, group=G2)
+sidePct    = input.float(90, "Moi muc gia: to mau khi mot ben chiem >= % (duoi muc nay la xam)", minval=55, maxval=100, group=G2)
 liveBub    = input.bool(true, "Cap nhat ngay tren nen dang chay", group=G2)
-maxPerBar  = input.int(2, "So bong toi da moi nen", minval=1, maxval=5, group=G2)
-rejectPct  = input.float(45, "Gia dong cua cach muc gia toi thieu (% bien do nen)", minval=10, maxval=95, group=G2)
+maxPerBar  = input.int(2, "Moi muc gia: so bong toi da moi nen", minval=1, maxval=5, group=G2)
+rejectPct  = input.float(45, "Moi muc gia: gia dong cua cach muc toi thieu (% bien do nen)", minval=10, maxval=95, group=G2)
 needHvn    = input.bool(true, "Mui ten chi hien tai vung HVN", group=G2)
 
 showHvn    = input.bool(true, "Hien vung HVN", group=G3)
@@ -69,6 +72,11 @@ int     g0  = int(math.floor(low / step))
 int     nL  = math.max(1, math.min(200, int(math.floor(high / step)) - g0 + 1))
 float[] lvB = array.new_float(nL, 0.0)
 float[] lvS = array.new_float(nL, 0.0)
+// Rau nen: vung gia da cham roi bi day ra. Nen dang chay cung tinh nhu vay theo gia hien tai.
+float bodyLo  = math.min(open, close)
+float bodyHi  = math.max(open, close)
+float wickLoV = 0.0
+float wickHiV = 0.0
 float buyVol  = 0.0
 float sellVol = 0.0
 for i = 0 to nSeg - 1
@@ -85,6 +93,12 @@ for i = 0 to nSeg - 1
         buyVol := buyVol + v
     if c < o
         sellVol := sellVol + v
+    if h > l
+        wickLoV := wickLoV + v * math.max(math.min(h, bodyLo) - l, 0.0) / (h - l)
+        wickHiV := wickHiV + v * math.max(h - math.max(l, bodyHi), 0.0) / (h - l)
+    else
+        wickLoV := wickLoV + (l < bodyLo ? v : 0.0)
+        wickHiV := wickHiV + (h > bodyHi ? v : 0.0)
     int r0 = math.max(0, math.min(nL - 1, int(math.floor(l / step)) - g0))
     int r1 = math.max(r0, math.min(nL - 1, int(math.floor(h / step)) - g0))
     for r = r0 to r1
@@ -114,7 +128,7 @@ bool  sellAbs = false
 bool  buyAbs  = false
 float flowPx  = hlc3
 float flowV   = 0.0
-if ready and topLvl >= bubMult * avgLvl and (liveBub or barstate.isconfirmed)
+if bubMode == "Moi muc gia" and ready and topLvl >= bubMult * avgLvl and (liveBub or barstate.isconfirmed)
     bool[] taken = array.new_bool(nL, false)
     for q = 1 to maxPerBar
         int   pk  = -1
@@ -154,6 +168,31 @@ if ready and topLvl >= bubMult * avgLvl and (liveBub or barstate.isconfirmed)
                 string who = isB ? "Mua troi hon" : isS ? "Ban troi hon" : "Chua ro ben nao"
                 string tip = who + (absS or absB ? ", bi HAP THU" : "") + "\nMuc gia: " + str.tostring((g0 + pk) * step) + " - " + str.tostring((g0 + pk + 1) * step) + "\nKhoi luong tai muc: " + str.tostring(pkV, "#") + "\nMua uoc luong: " + str.tostring((share + 1) * 50, "#") + "%\nGap " + str.tostring(k, "#.#") + " lan trung binh" + (barstate.isconfirmed ? "" : "\nNEN DANG CHAY, con thay doi")
                 label.new(bar_index, px, str.tostring(pkV, "#"), style=label.style_circle, color=cb, textcolor=colText, size=sz, tooltip=tip)
+
+// ---------- Bong bong tai rau nen ----------
+// Mau la HUONG GIA BAT (rau duoi xanh, rau tren do), khong phai ben chu dong.
+float avgVol  = ta.sma(volume, avgLen)[1]
+float avgRng  = ta.sma(ta.tr(true), 14)[1]
+bool  wickOk  = bubMode == "Rau nen" and useSub and nz(avgVol) > 0 and rng > 0 and rng >= nz(avgRng, rng) * 0.5 and bar_index > avgLen
+bool  wickLo  = wickOk and (bodyLo - low) * 100 >= wickPct * rng and wickLoV >= wickMult * avgVol
+bool  wickHi  = wickOk and (high - bodyHi) * 100 >= wickPct * rng and wickHiV >= wickMult * avgVol
+if wickLo and wickHi
+    // Hai rau cung lon: chi giu rau co khoi luong lon hon.
+    wickLo := wickLoV >= wickHiV
+    wickHi := not wickLo
+if wickLo or wickHi
+    float wv = wickLo ? wickLoV : wickHiV
+    float wa = wickLo ? low : bodyHi
+    float wb = wickLo ? bodyLo : high
+    flowV := wv
+    flowPx := (wa + wb) / 2
+    sellAbs := wickLo
+    buyAbs := wickHi
+    if showBub and (liveBub or barstate.isconfirmed)
+        float  wk = wv / avgVol
+        string wz = wk >= wickMult * 2.0 ? size.large : wk >= wickMult * 1.4 ? size.normal : size.small
+        string wt = (wickLo ? "RAU DUOI: gia bi day len" : "RAU TREN: gia bi day xuong") + "\nVung rau: " + str.tostring(wa, format.mintick) + " - " + str.tostring(wb, format.mintick) + "\nKhoi luong o rau: " + str.tostring(wv, "#") + "\nBang " + str.tostring(wk, "#.##") + " lan khoi luong nen trung binh" + (barstate.isconfirmed ? "" : "\nNEN DANG CHAY, con thay doi")
+        label.new(bar_index, flowPx, str.tostring(wv, "#"), style=label.style_circle, color=color.new(wickLo ? colBuy : colSell, 55), textcolor=colText, size=wz, tooltip=wt)
 
 // Muc khoi luong tai gia hap thu, chi tu cac nen TRUOC nen nay (khong nhin tuong lai).
 bool atHvn = false
